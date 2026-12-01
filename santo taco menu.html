@@ -1,0 +1,3907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL SANTO TACO — Tacos y Tortas | Hechos con amor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        window.LOGO_OFICIAL_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="115" fill="#0B2E36" stroke="#F5B700" stroke-width="8"/>
+          <circle cx="120" cy="120" r="102" fill="none" stroke="#D61F26" stroke-width="4"/>
+          <path d="M58 105 Q120 75 182 105 L194 132 Q120 112 46 132 Z" fill="#D61F26" stroke="#111" stroke-width="3"/>
+          <ellipse cx="112" cy="64" rx="34" ry="38" fill="#E5E7EB" stroke="#111" stroke-width="4"/>
+          <ellipse cx="99" cy="60" rx="9" ry="12" fill="#111"/>
+          <ellipse cx="125" cy="60" rx="9" ry="12" fill="#111"/>
+          <circle cx="112" cy="72" r="4.5" fill="#D61F26"/>
+          <path d="M100 82 Q112 94 124 82 Z" fill="#FFFFFF" stroke="#F5B700" stroke-width="2.5"/>
+          <path d="M148 64 Q172 44 186 72 Q170 86 148 76 Z" fill="#FBBF24" stroke="#111" stroke-width="3"/>
+          <circle cx="164" cy="62" r="4" fill="#16A34A"/>
+          <circle cx="173" cy="66" r="4" fill="#DC2626"/>
+          <text x="120" y="138" text-anchor="middle" font-family="Impact, sans-serif" font-size="40" fill="#FBBF24" stroke="#111" stroke-width="2">EL SANTO</text>
+          <rect x="44" y="146" width="152" height="32" rx="8" fill="#15803D" stroke="#111" stroke-width="3"/>
+          <text x="120" y="169" text-anchor="middle" font-family="Impact, sans-serif" font-size="25" fill="#FFFFFF" letter-spacing="2">TACO</text>
+          <rect x="56" y="182" width="128" height="22" rx="6" fill="#D61F26" stroke="#111" stroke-width="2.5"/>
+          <text x="120" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#FFE066">TACOS Y TORTAS • 2026</text>
+        </svg>`);
+
+        window.MASCARA_OFICIAL_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210">
+          <rect width="320" height="210" fill="#FFD900"/>
+          <path d="M0 0 H150 V52 H0 Z" fill="#FF4525"/>
+          <path d="M0 52 H150 V105 H0 Z" fill="#FF25DD"/>
+          <path d="M0 158 H150 V210 H0 Z" fill="#2892FF"/>
+          <path d="M170 98 C170 36 205 14 238 14 C271 14 306 36 306 98 C306 156 278 196 238 196 C198 196 170 156 170 98 Z" fill="#DC2626" stroke="#111" stroke-width="5"/>
+          <path d="M238 22 V66 M218 44 H258" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="212" cy="96" rx="20" ry="14" fill="#111" stroke="#FFFFFF" stroke-width="5"/>
+          <ellipse cx="264" cy="96" rx="20" ry="14" fill="#111" stroke="#FFFFFF" stroke-width="5"/>
+          <rect x="212" y="142" width="52" height="24" rx="11" fill="#111" stroke="#FFFFFF" stroke-width="5"/>
+        </svg>`);
+    </script>
+    <style>
+        :root {
+            --brand-red: #FF4525;
+            --brand-red-deep: #D92B0E;
+            --brand-yellow: #FFD900;
+            --brand-yellow-soft: #FFF5B8;
+            --brand-blue: #2892FF;
+            --brand-pink: #FF25DD;
+            --brand-green: #36A852;
+            --brand-black: #111111;
+            --brand-white: #FFFFFF;
+            --surface-cream: #FFFDF5;
+            --text-muted: #4B5563;
+            --border-dark: #111111;
+            --shadow-pop: 0 8px 0 #111111;
+            --shadow-soft: 0 12px 28px rgba(17, 17, 17, 0.12);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--surface-cream);
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(255, 217, 0, 0.22) 0%, transparent 32%),
+                radial-gradient(circle at 90% 25%, rgba(40, 146, 255, 0.12) 0%, transparent 34%),
+                radial-gradient(circle at 85% 80%, rgba(255, 37, 221, 0.10) 0%, transparent 35%);
+            color: var(--brand-black);
+            padding-bottom: 120px;
+            overflow-x: hidden;
+        }
+
+        body.admin-open { overflow: hidden; }
+
+        /* Banner cerrado */
+        .closed-banner {
+            background: var(--brand-black);
+            color: var(--brand-yellow);
+            border-bottom: 3px solid var(--brand-red);
+            text-align: center;
+            padding: 11px 16px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: none;
+            position: relative;
+            z-index: 105;
+        }
+        .closed-banner.visible { display: block; }
+
+        /* Barra Superior Global Persistente (Incluye Buscador Global en todas las secciones) */
+        .global-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 95;
+            background: var(--brand-black);
+            color: var(--brand-white);
+            border-bottom: 4px solid var(--brand-yellow);
+            padding: 10px 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .topbar-inner {
+                grid-template-columns: 1fr auto;
+            }
+            .global-search-wrap {
+                grid-column: 1 / -1;
+                order: 3;
+            }
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .topbar-brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--brand-yellow);
+            background: #222;
+        }
+
+        .topbar-brand-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            color: var(--brand-yellow);
+            line-height: 1;
+        }
+
+        .topbar-brand-sub {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #E5E7EB;
+        }
+
+        .global-search-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .global-search-input {
+            width: 100%;
+            padding: 10px 42px 10px 40px;
+            border-radius: 14px;
+            border: 2.5px solid var(--brand-yellow);
+            background: var(--brand-white);
+            color: var(--brand-black);
+            font-size: 0.92rem;
+            font-weight: 700;
+            outline: none;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .global-search-input:focus {
+            border-color: var(--brand-pink);
+            box-shadow: 0 0 0 4px rgba(255, 37, 221, 0.25);
+        }
+
+        .search-icon-left {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--brand-red);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+        }
+        .search-clear-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
+
+        /* Dropdown instantáneo de resultados globales */
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--brand-white);
+            color: var(--brand-black);
+            border: 3px solid var(--brand-black);
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            max-height: 410px;
+            overflow-y: auto;
+            z-index: 130;
+            display: none;
+        }
+        .search-dropdown.open { display: block; }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 14px;
+            border-bottom: 1.5px solid #F3F4F6;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .search-result-item:hover { background: var(--brand-yellow-soft); }
+
+        .search-res-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--brand-black);
+            background: #111;
+            flex-shrink: 0;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-chip {
+            padding: 5px 11px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .status-chip.open { background: var(--brand-green); color: white; }
+        .status-chip.closed { background: var(--brand-red); color: white; }
+
+        .topbar-cart-btn {
+            background: var(--brand-yellow);
+            color: var(--brand-black);
+            border: 2px solid var(--brand-white);
+            border-radius: 12px;
+            padding: 7px 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* En Inicio ocultamos el buscador para que la barra superior sea compacta y limpia */
+        body:not(.view-menu-mode) .global-search-wrap {
+            display: none;
+        }
+        body:not(.view-menu-mode) .topbar-inner {
+            grid-template-columns: 1fr auto;
+        }
+
+        /* Navegación por vistas / categorías (oculta en Inicio, visible al entrar a Ver Menú) */
+        .nav-tabs-bar {
+            background: var(--brand-yellow);
+            border-bottom: 3px solid var(--brand-black);
+            padding: 10px 16px;
+            display: none;
+        }
+        body.view-menu-mode .nav-tabs-bar {
+            display: block;
+        }
+
+        .nav-tabs-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-tabs-inner::-webkit-scrollbar { display: none; }
+
+        .nav-pill {
+            white-space: nowrap;
+            padding: 8px 15px;
+            border-radius: 99px;
+            border: 2.5px solid var(--brand-black);
+            background: var(--brand-white);
+            color: var(--brand-black);
+            font-weight: 800;
+            font-size: 0.83rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .nav-pill:hover { transform: translateY(-2px); }
+        .nav-pill.active {
+            background: var(--brand-red);
+            color: var(--brand-white);
+            box-shadow: 0 3px 0 var(--brand-black);
+        }
+
+        /* Portada / Hero Lucha Libre */
+        .hero-section {
+            max-width: 1120px;
+            margin: 26px auto 24px;
+            padding: 0 16px;
+            position: relative;
+        }
+
+        .hero-poster {
+            background:
+                radial-gradient(circle at 8% 12%, rgba(255, 69, 37, 0.22) 0%, transparent 36%),
+                radial-gradient(circle at 52% 88%, rgba(40, 146, 255, 0.20) 0%, transparent 40%),
+                repeating-linear-gradient(45deg, rgba(17, 17, 17, 0.03) 0px, rgba(17, 17, 17, 0.03) 10px, transparent 10px, transparent 20px),
+                var(--brand-yellow);
+            border: 4px solid var(--brand-black);
+            border-radius: 28px;
+            box-shadow: var(--shadow-pop);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            position: relative;
+        }
+
+        .hero-corner-star {
+            position: absolute;
+            top: 34px;
+            left: 16px;
+            width: 34px;
+            height: 34px;
+            background: var(--brand-red);
+            color: var(--brand-yellow);
+            border: 2.5px solid var(--brand-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 0 var(--brand-black);
+            z-index: 3;
+        }
+
+        .hero-ring-ropes {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px 0;
+            background: var(--brand-black);
+            border-bottom: 4px solid var(--brand-black);
+        }
+        .hero-ring-ropes span {
+            height: 5px;
+            width: 100%;
+            display: block;
+        }
+
+        .hero-bg-mask {
+            position: absolute;
+            right: 40%;
+            bottom: -14px;
+            width: 210px;
+            opacity: 0.13;
+            pointer-events: none;
+            transform: rotate(-12deg);
+            color: var(--brand-black);
+        }
+
+        @media (max-width: 860px) {
+            .hero-poster { grid-template-columns: 1fr; }
+        }
+
+        .hero-left {
+            padding: 30px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-stripes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stripe-tag {
+            padding: 5px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--brand-black);
+            font-weight: 800;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stripe-red { background: var(--brand-red); color: white; }
+        .stripe-pink { background: var(--brand-pink); color: white; }
+        .stripe-blue { background: var(--brand-blue); color: white; }
+        .stripe-green { background: var(--brand-green); color: white; }
+
+        .hero-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero-logo-img {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--brand-black);
+            background: var(--brand-black);
+            box-shadow: 0 6px 0 var(--brand-black);
+            flex-shrink: 0;
+        }
+
+        .hero-love {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--brand-red-deep);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-main-title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.6rem, 5.5vw, 4.3rem);
+            line-height: 0.96;
+            color: var(--brand-black);
+            letter-spacing: 1.5px;
+        }
+
+        .hero-sub-banner {
+            display: inline-block;
+            background: var(--brand-black);
+            color: var(--brand-yellow);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 10px;
+            margin-top: 4px;
+        }
+
+        .hero-copy {
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: #1F2937;
+            line-height: 1.48;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-lucha-primary {
+            background: var(--brand-red);
+            color: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 14px;
+            padding: 13px 22px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--brand-black);
+            transition: transform 0.12s ease;
+        }
+        .btn-lucha-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--brand-black); }
+
+        .btn-lucha-secondary {
+            background: var(--brand-blue);
+            color: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 14px;
+            padding: 13px 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--brand-black);
+        }
+
+        .btn-lucha-promo {
+            background: var(--brand-pink);
+            color: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--brand-black);
+        }
+
+        .hero-right {
+            background:
+                linear-gradient(180deg, var(--brand-red) 0%, var(--brand-red) 25%, var(--brand-pink) 25%, var(--brand-pink) 50%, var(--brand-yellow) 50%, var(--brand-yellow) 75%, var(--brand-blue) 75%, var(--brand-blue) 100%);
+            border-left: 4px solid var(--brand-black);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            position: relative;
+        }
+
+        @media (max-width: 860px) {
+            .hero-right { border-left: none; border-top: 4px solid var(--brand-black); }
+        }
+
+        .mask-showcase {
+            background: var(--brand-white);
+            border: 4px solid var(--brand-black);
+            border-radius: 22px;
+            padding: 10px;
+            box-shadow: 0 8px 0 var(--brand-black);
+            max-width: 310px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .mask-showcase img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+            border: 2px solid var(--brand-black);
+        }
+
+        .hero-contact-strip {
+            background: var(--brand-black);
+            color: var(--brand-white);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            max-width: 1120px;
+            margin: 18px auto;
+            padding: 0 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Fondo ilustrado de lucha libre exclusivo para la vista de Menú */
+        .lucha-menu-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            display: none;
+            opacity: 0.11;
+        }
+        body.view-menu-mode .lucha-menu-bg {
+            display: block;
+        }
+        .lucha-doodle {
+            position: absolute;
+            color: var(--brand-black);
+        }
+        .lucha-doodle.red { color: var(--brand-red); }
+        .lucha-doodle.blue { color: var(--brand-blue); }
+        .lucha-doodle.pink { color: var(--brand-pink); }
+
+        /* Promociones */
+        .promos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .promo-banner {
+            background: var(--brand-black);
+            color: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 6px 0 var(--brand-red);
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .promo-badge {
+            background: var(--brand-pink);
+            color: white;
+            font-weight: 800;
+            font-size: 0.74rem;
+            padding: 3px 10px;
+            border-radius: 99px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        /* Encabezados de sección */
+        .section-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0 14px;
+        }
+
+        .section-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--brand-red);
+            color: var(--brand-yellow);
+            border: 3px solid var(--brand-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .section-title-bar h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+            color: var(--brand-black);
+        }
+
+        .ring-rope-line {
+            flex: 1;
+            height: 6px;
+            border-radius: 99px;
+            background: repeating-linear-gradient(90deg, var(--brand-red) 0 18px, var(--brand-yellow) 18px 36px, var(--brand-blue) 36px 54px);
+            border: 1.5px solid var(--brand-black);
+        }
+
+        /* Banner especial Tortas Campeonas */
+        .campeonas-banner {
+            background: linear-gradient(135deg, var(--brand-black) 0%, #1E293B 100%);
+            color: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 22px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 7px 0 var(--brand-yellow);
+        }
+
+        .campeonas-banner h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.6rem;
+            color: var(--brand-yellow);
+            letter-spacing: 1px;
+        }
+
+        .campeonas-salsa-alert {
+            margin-top: 10px;
+            background: var(--brand-red);
+            color: var(--brand-white);
+            border: 2px solid var(--brand-yellow);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            display: inline-block;
+        }
+
+        .guisado-note-banner {
+            background: var(--brand-green);
+            color: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 16px;
+            padding: 11px 16px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 0 var(--brand-black);
+        }
+
+        /* Tarjetas de producto */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 22px;
+            box-shadow: 0 7px 0 var(--brand-black);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s ease;
+        }
+        .product-card:hover { transform: translateY(-4px); }
+        .product-card.featured { background: #FFFBEB; }
+        .product-card.sold-out { opacity: 0.72; filter: grayscale(0.5); }
+
+        .prod-img-box {
+            width: 100%;
+            height: 185px;
+            background: #18181B;
+            position: relative;
+            border-bottom: 3px solid var(--brand-black);
+            overflow: hidden;
+        }
+
+        .prod-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tag-featured {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--brand-yellow);
+            color: var(--brand-black);
+            border: 2px solid var(--brand-black);
+            font-size: 0.73rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .tag-soldout {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--brand-black);
+            color: #FCA5A5;
+            border: 2px solid var(--brand-red);
+            font-size: 0.73rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .prod-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .prod-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .prod-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--brand-black);
+        }
+
+        .prod-price {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            background: var(--brand-yellow);
+            color: var(--brand-black);
+            border: 2px solid var(--brand-black);
+            padding: 3px 10px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .prod-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .prod-ings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 14px;
+            flex: 1;
+            align-content: flex-start;
+        }
+
+        .ing-chip {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: #F3F4F6;
+            color: #1F2937;
+            border: 1px solid #D1D5DB;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .btn-card-action {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 13px;
+            border: 2.5px solid var(--brand-black);
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--brand-black);
+        }
+        .btn-card-action.custom { background: var(--brand-blue); color: white; }
+        .btn-card-action.quick { background: var(--brand-red); color: white; }
+        .btn-card-action:disabled { background: #9CA3AF; color: #111; cursor: not-allowed; }
+
+        /* Información del restaurante */
+        .restaurant-info-box {
+            background: var(--brand-white);
+            border: 3px solid var(--brand-black);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--shadow-pop);
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Botón Flotante Carrito */
+        .floating-cart {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 540px;
+            background: var(--brand-black);
+            color: var(--brand-yellow);
+            border: 3px solid var(--brand-yellow);
+            border-radius: 18px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+            cursor: pointer;
+            z-index: 98;
+        }
+        .floating-cart.hidden { display: none; }
+
+        .cart-count-pill {
+            background: var(--brand-red);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            margin-left: 6px;
+        }
+
+        /* Modales */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.78);
+            backdrop-filter: blur(4px);
+            z-index: 140;
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .modal-overlay.open { display: flex; }
+        @media (min-width: 620px) { .modal-overlay { align-items: center; } }
+
+        .modal-sheet {
+            background: var(--brand-white);
+            width: 100%;
+            max-width: 560px;
+            max-height: 92vh;
+            border-radius: 26px 26px 0 0;
+            padding: 22px 20px;
+            overflow-y: auto;
+            border-top: 4px solid var(--brand-black);
+        }
+        @media (min-width: 620px) {
+            .modal-sheet {
+                border-radius: 26px;
+                border: 4px solid var(--brand-black);
+                box-shadow: 0 12px 0 var(--brand-yellow);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #D1D5DB;
+            margin-bottom: 14px;
+        }
+        .modal-header h3 { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--brand-black); }
+
+        .btn-close-modal {
+            background: var(--brand-red);
+            color: white;
+            border: 2px solid var(--brand-black);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .field-group { margin-bottom: 14px; }
+        .field-label { display: block; font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; color: var(--brand-black); }
+        .field-hint { font-size: 0.77rem; font-weight: 500; color: var(--text-muted); }
+
+        .field-input {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 2.5px solid var(--brand-black);
+            font-size: 0.9rem;
+            font-weight: 600;
+            outline: none;
+            background: white;
+        }
+        .field-input:focus { border-color: var(--brand-blue); }
+
+        .choices-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+        .choice-pill {
+            padding: 8px 13px;
+            border-radius: 99px;
+            border: 2px solid var(--brand-black);
+            background: #F9FAFB;
+            font-size: 0.83rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .choice-pill.active { background: var(--brand-yellow); color: var(--brand-black); box-shadow: 0 3px 0 var(--brand-black); }
+
+        .ing-toggle-btn {
+            padding: 8px 12px;
+            border-radius: 99px;
+            border: 2px solid var(--brand-green);
+            background: #ECFDF5;
+            color: #065F46;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .ing-toggle-btn.removed {
+            background: #FEE2E2;
+            border-color: var(--brand-red);
+            color: #991B1B;
+            text-decoration: line-through;
+        }
+
+        .qty-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 2px dashed #D1D5DB;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--brand-yellow);
+            border: 2px solid var(--brand-black);
+            padding: 6px 12px;
+            border-radius: 12px;
+        }
+        .stepper button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 8px;
+            background: var(--brand-black);
+            color: var(--brand-yellow);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1.5px solid #E5E7EB;
+        }
+
+        .tip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .tip-btn {
+            padding: 9px 6px;
+            border-radius: 12px;
+            border: 2px solid var(--brand-black);
+            background: white;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .tip-btn.active { background: var(--brand-yellow); }
+
+        .bank-card-box {
+            display: none;
+            margin-top: 10px;
+            background: var(--brand-black);
+            color: white;
+            border: 2.5px solid var(--brand-yellow);
+            border-radius: 14px;
+            padding: 13px;
+        }
+        .bank-card-box.visible { display: block; }
+
+        .summary-panel {
+            background: #FFFBEB;
+            border: 2px solid var(--brand-black);
+            border-radius: 14px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 0.88rem;
+        }
+        .sum-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .sum-row.grand {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.35rem;
+            border-top: 2px dashed var(--brand-black);
+            padding-top: 8px;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        .btn-wa-send {
+            width: 100%;
+            padding: 14px;
+            background: var(--brand-green);
+            color: white;
+            border: 3px solid var(--brand-black);
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--brand-black);
+        }
+        .btn-wa-send:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* Panel Administrativo */
+        #adminOverlay {
+            position: fixed;
+            inset: 0;
+            background: #F3F4F6;
+            z-index: 220;
+            display: none;
+            flex-direction: row;
+        }
+        #adminOverlay.open { display: flex; }
+
+        .adm-sidebar {
+            width: 265px;
+            background: var(--brand-black);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 4px solid var(--brand-yellow);
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .adm-brand {
+            padding: 18px;
+            border-bottom: 1px solid #27272A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .adm-brand img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--brand-yellow); object-fit: cover; }
+
+        .adm-menu { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .adm-nav-item {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: #D1D5DB;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .adm-nav-item:hover { background: #27272A; color: white; }
+        .adm-nav-item.active { background: var(--brand-red); color: white; }
+
+        .adm-badge { background: var(--brand-yellow); color: #111; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+        .adm-footer { padding: 12px; border-top: 1px solid #27272A; display: flex; flex-direction: column; gap: 8px; }
+
+        .adm-main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .adm-topbar {
+            background: white;
+            padding: 14px 22px;
+            border-bottom: 2px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .adm-body { padding: 22px; max-width: 1280px; width: 100%; margin: 0 auto; }
+        .adm-section { display: none; }
+        .adm-section.active { display: block; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 18px; }
+        .kpi-card { background: white; border: 2px solid #E5E7EB; border-radius: 16px; padding: 16px; }
+        .kpi-num { font-family: 'Anton', sans-serif; font-size: 1.8rem; color: var(--brand-black); margin: 4px 0; }
+
+        .adm-box { background: white; border: 2px solid #E5E7EB; border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+        .adm-box-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+        .btn-adm {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--brand-black);
+            background: white;
+            color: var(--brand-black);
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-adm.red { background: var(--brand-red); color: white; }
+        .btn-adm.yellow { background: var(--brand-yellow); color: #111; }
+        .btn-adm.green { background: var(--brand-green); color: white; }
+        .btn-adm.dark { background: var(--brand-black); color: var(--brand-yellow); }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            background: #F9FAFB;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 12px;
+            margin-bottom: 9px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+        table.adm-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        table.adm-tbl th { text-align: left; padding: 10px; background: #F9FAFB; border-bottom: 2px solid #E5E7EB; }
+        table.adm-tbl td { padding: 10px; border-bottom: 1px solid #F3F4F6; }
+
+        .toast-alert {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--brand-black);
+            color: var(--brand-yellow);
+            border: 2.5px solid var(--brand-yellow);
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            z-index: 400;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 820px) {
+            #adminOverlay { flex-direction: column; }
+            .adm-sidebar { width: 100%; max-height: 150px; border-right: none; border-bottom: 3px solid var(--brand-yellow); }
+            .adm-menu { flex-direction: row; overflow-x: auto; }
+            .adm-nav-item { width: auto; white-space: nowrap; }
+            .adm-footer { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="closed-banner" id="closedBanner">
+        🔴 EL SANTO TACO ESTÁ CERRADO EN ESTE MOMENTO — Horario: <span id="closedScheduleText"></span>
+    </div>
+
+    <!-- Dibujos vectoriales de lucha libre de fondo (visibles únicamente en la sección de Menú) -->
+    <div class="lucha-menu-bg" aria-hidden="true">
+        <!-- Máscara de luchador superior izquierda -->
+        <svg class="lucha-doodle red" style="top:14%; left:3%; width:125px; transform:rotate(-12deg);" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="4.5">
+            <path d="M22 62C22 28 42 12 60 12C78 12 98 28 98 62C98 98 82 126 60 126C38 126 22 98 22 62Z"/>
+            <path d="M60 18V46M47 31H73" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="42" cy="60" rx="12" ry="9"/>
+            <ellipse cx="78" cy="60" rx="12" ry="9"/>
+            <path d="M53 77L60 72L67 77"/>
+            <rect x="42" y="90" width="36" height="16" rx="8"/>
+        </svg>
+        <!-- Cinturón de campeonato derecha arriba -->
+        <svg class="lucha-doodle" style="top:24%; right:3%; width:145px; transform:rotate(10deg);" viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="4">
+            <path d="M10 26L46 30L56 16H104L114 30L150 26V54L114 50L104 64H56L46 50L10 54V26Z"/>
+            <circle cx="80" cy="40" r="16"/>
+            <polygon points="80,28 83,36 92,36 85,41 88,50 80,45 72,50 75,41 68,36 77,36"/>
+        </svg>
+        <!-- Estrellas y rayos de ring centro-izquierda -->
+        <svg class="lucha-doodle blue" style="top:48%; left:4%; width:105px;" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+            <polygon points="50,8 61,36 92,36 67,54 76,84 50,66 24,84 33,54 8,36 39,36"/>
+            <circle cx="20" cy="82" r="5"/>
+            <circle cx="84" cy="18" r="5"/>
+        </svg>
+        <!-- Máscara de luchador centro-derecha -->
+        <svg class="lucha-doodle pink" style="top:58%; right:4%; width:120px; transform:rotate(14deg);" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="4.5">
+            <path d="M22 62C22 28 42 12 60 12C78 12 98 28 98 62C98 98 82 126 60 126C38 126 22 98 22 62Z"/>
+            <path d="M35 36L48 48M85 36L72 48" stroke-linecap="round"/>
+            <ellipse cx="42" cy="62" rx="12" ry="9"/>
+            <ellipse cx="78" cy="62" rx="12" ry="9"/>
+            <rect x="43" y="90" width="34" height="15" rx="7"/>
+        </svg>
+        <!-- Esquina de ring y cuerdas inferior izquierda -->
+        <svg class="lucha-doodle" style="bottom:8%; left:2%; width:140px;" viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="4">
+            <rect x="14" y="14" width="16" height="72" rx="6"/>
+            <line x1="30" y1="26" x2="132" y2="18"/>
+            <line x1="30" y1="50" x2="132" y2="42"/>
+            <line x1="30" y1="74" x2="132" y2="66"/>
+        </svg>
+        <!-- Estrella campeonato inferior derecha -->
+        <svg class="lucha-doodle red" style="bottom:10%; right:5%; width:110px; transform:rotate(-15deg);" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+            <circle cx="50" cy="50" r="38"/>
+            <polygon points="50,20 58,40 80,40 62,53 69,74 50,61 31,74 38,53 20,40 42,40"/>
+        </svg>
+    </div>
+
+    <!-- Barra Global Persistente con Buscador (se oculta en Inicio y aparece en Menú) -->
+    <div class="global-topbar" id="globalTopbar">
+        <div class="topbar-inner">
+            <div class="topbar-brand" onclick="navigateView('inicio')">
+                <img id="topbarLogo" src="" alt="El Santo Taco" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;">
+                <div>
+                    <div class="topbar-brand-title" id="topbarTitle">EL SANTO TACO</div>
+                    <div class="topbar-brand-sub" id="topbarSub">Tacos y Tortas • Hechos con amor</div>
+                </div>
+            </div>
+
+            <div class="global-search-wrap" id="globalSearchContainer">
+                <span class="search-icon-left">🔎</span>
+                <input type="text" id="globalSearchInput" class="global-search-input" placeholder="Buscar tacos, tortas, gringas, guisados, bebidas..." autocomplete="off">
+                <button type="button" id="clearSearchBtn" class="search-clear-btn" onclick="clearGlobalSearch()" title="Limpiar búsqueda">✕</button>
+                <div class="search-dropdown" id="globalSearchDropdown"></div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="storeStatusChip" class="status-chip open">● Abierto</span>
+                <button type="button" class="topbar-cart-btn" onclick="openCartModal()">
+                    🛒 <span id="topbarCartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Principal -->
+    <nav class="nav-tabs-bar" aria-label="Navegación del menú">
+        <div class="nav-tabs-inner" id="mainNavTabs"></div>
+    </nav>
+
+    <!-- Sección Inicio (Portada Lucha Libre Exclusiva) -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-poster">
+            <div class="hero-corner-star" aria-hidden="true">★</div>
+            <!-- Cuerdas de ring tricolores -->
+            <div class="hero-ring-ropes" aria-hidden="true">
+                <span style="background: var(--brand-red);"></span>
+                <span style="background: var(--brand-white);"></span>
+                <span style="background: var(--brand-green);"></span>
+            </div>
+
+            <!-- Máscara decorativa de fondo en el cartel -->
+            <svg class="hero-bg-mask" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
+                <path d="M22 62C22 28 42 12 60 12C78 12 98 28 98 62C98 98 82 126 60 126C38 126 22 98 22 62Z"/>
+                <path d="M60 18V46M47 31H73" stroke-width="6" stroke-linecap="round"/>
+                <ellipse cx="42" cy="60" rx="12" ry="9"/>
+                <ellipse cx="78" cy="60" rx="12" ry="9"/>
+                <rect x="42" y="90" width="36" height="16" rx="8"/>
+            </svg>
+
+            <div class="hero-left">
+                <div class="hero-stripes">
+                    <span class="stripe-tag stripe-red" id="heroBadge1">🤼‍♂️ Cartelera Estelar 2026</span>
+                    <span class="stripe-tag stripe-pink" id="heroBadge2">★ Sabor Campeón ★</span>
+                    <span class="stripe-tag stripe-blue" id="heroBadge3">🌮 Hechos con Amor</span>
+                </div>
+
+                <div class="hero-logo-row">
+                    <img id="heroMainLogo" class="hero-logo-img" src="" alt="Logotipo Oficial El Santo Taco" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;">
+                    <div>
+                        <div class="hero-love" id="heroLoveText">★ HECHOS CON AMOR ★</div>
+                        <h1 class="hero-main-title" id="heroBrandTitle">EL SANTO TACO</h1>
+                        <div class="hero-sub-banner" id="heroSubBanner">TACOS Y TORTAS</div>
+                    </div>
+                </div>
+
+                <p class="hero-copy" id="heroWelcomeCopy">
+                    ¡Bienvenido al ring del sabor! Disfruta nuestros Tacos de Guisado con arroz o papa con chorizo, Gringas con queso derretido, Tacos de Carne Asada y nuestras 6 Tortas Campeonas con chipotle o rajas sin costo extra.
+                </p>
+
+                <div class="hero-cta-group">
+                    <button type="button" class="btn-lucha-primary" onclick="navigateView('menu')">🌮 VER MENÚ</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div style="background: var(--brand-black); color: var(--brand-yellow); border: 3px solid var(--brand-white); padding: 5px 14px; border-radius: 99px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.6px; box-shadow: 0 4px 0 var(--brand-black);">
+                    ★ FUNCIÓN ESTELAR DEL SABOR ★
+                </div>
+                <div class="mask-showcase">
+                    <img id="heroMaskImg" src="" alt="Máscara Roja El Santo Taco" onerror="this.onerror=null; this.src=MASCARA_OFICIAL_FALLBACK;">
+                    <div style="font-family:'Anton',sans-serif; font-size:1.15rem; color:var(--brand-black); margin-top:8px; letter-spacing:0.5px;">
+                        🏆 SEIS CAMPEONAS, UN SOLO RING
+                    </div>
+                </div>
+                <div class="hero-contact-strip" id="heroContactStrip"></div>
+            </div>
+
+            <!-- Cinturón inferior de especialidades -->
+            <div class="hero-belt-footer">
+                <span>🌮 Tacos de Guisado</span>
+                <span>•</span>
+                <span>🧀 Gringas con Queso</span>
+                <span>•</span>
+                <span>🔥 Carne Asada</span>
+                <span>•</span>
+                <span>🏆 6 Tortas Campeonas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedor Dinámico de Catálogo, Promociones e Información -->
+    <main class="main-container" id="mainContentArea">
+        <div id="promosSectionWrap"></div>
+        <div id="catalogSectionWrap"></div>
+
+        <section class="restaurant-info-box" id="restaurantInfoSection">
+            <div>
+                <h3 style="font-family:'Anton',sans-serif; font-size:1.45rem; letter-spacing:0.5px; margin-bottom:6px;">
+                    📍 INFORMACIÓN DE EL SANTO TACO
+                </h3>
+                <p id="infoAddress" style="font-weight:700; font-size:0.9rem; margin-bottom:6px;"></p>
+                <div id="infoScheduleAndPhone" style="font-size:0.83rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:12px;"></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a id="infoMapsBtn" href="https://maps.app.goo.gl/KKHgfHnQ37a3UKsZ6" target="_blank" rel="noopener noreferrer" class="btn-lucha-secondary" style="text-decoration:none; padding:10px 16px; font-size:0.86rem;">
+                    🗺️ Google Maps
+                </a>
+                <button type="button" class="btn-lucha-primary" style="padding:10px 16px; font-size:0.86rem;" onclick="openCartModal()">
+                    📲 Pedir por WhatsApp
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botón Flotante de Carrito -->
+    <button type="button" class="floating-cart hidden" id="floatingCartBtn" onclick="openCartModal()">
+        <span>🛒 Ver carrito <span class="cart-count-pill" id="floatCartCount">0</span></span>
+        <span id="floatCartTotal">$0</span>
+    </button>
+
+    <!-- Modal Personalización de Producto -->
+    <div class="modal-overlay" id="customModal" onclick="closeModalOnBackdrop(event, 'customModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div>
+                    <h3 id="custProdTitle">Producto</h3>
+                    <p id="custProdDesc" style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;"></p>
+                </div>
+                <button type="button" class="btn-close-modal" onclick="closeModal('customModal')">✕</button>
+            </div>
+            <div id="custOptionsContainer"></div>
+            <div class="field-group">
+                <label class="field-label">📝 Notas especiales <span class="field-hint">(opcional)</span></label>
+                <input type="text" class="field-input" id="custSpecialNote" placeholder="Ej. Pan bien dorado, poca cebolla, salsa aparte...">
+            </div>
+            <div class="qty-bar">
+                <div class="stepper">
+                    <button type="button" onclick="adjustModalQty(-1)">-</button>
+                    <strong id="custQtyValue">1</strong>
+                    <button type="button" onclick="adjustModalQty(1)">+</button>
+                </div>
+                <button type="button" class="btn-lucha-primary" style="flex:1;" onclick="addCustomizedToCart()">
+                    Agregar • <span id="custPriceTotal">$0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver Pedido (Sencillo y directo) -->
+    <div class="modal-overlay" id="cartModal" onclick="closeModalOnBackdrop(event, 'cartModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div>
+                    <h3>🛍️ Tu Pedido</h3>
+                    <p style="font-size:0.83rem; color:var(--text-muted);">Revisa tus productos y completa tus datos</p>
+                </div>
+                <button type="button" class="btn-close-modal" onclick="closeModal('cartModal')">✕</button>
+            </div>
+
+            <div id="cartItemsContainer"></div>
+
+            <div id="simpleCheckoutWrap" style="margin-top:14px;">
+                <div class="field-group">
+                    <label class="field-label">👤 Nombre *</label>
+                    <input type="text" class="field-input" id="chkName" placeholder="Tu nombre" oninput="persistCheckoutState()">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">🥊 Modalidad de entrega *</label>
+                    <select class="field-input" id="chkMode" onchange="handleModeChange(); persistCheckoutState();"></select>
+                </div>
+
+                <div id="domicilioFields" style="display:none;">
+                    <div class="field-group">
+                        <label class="field-label">📍 Dirección *</label>
+                        <input type="text" class="field-input" id="chkAddress" placeholder="Calle, número y colonia" oninput="persistCheckoutState()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">🧭 Referencias <span class="field-hint">(opcional)</span></label>
+                        <input type="text" class="field-input" id="chkReferences" placeholder="Ej. Casa amarilla, portón negro..." oninput="persistCheckoutState()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">🤝 Propina para repartidor</label>
+                        <div class="tip-grid" id="tipButtonsGrid">
+                            <button type="button" class="tip-btn active" data-tip="0" onclick="chooseTip(0)">Sin propina</button>
+                            <button type="button" class="tip-btn" data-tip="5" onclick="chooseTip(5)">5%</button>
+                            <button type="button" class="tip-btn" data-tip="10" onclick="chooseTip(10)">10%</button>
+                            <button type="button" class="tip-btn" data-tip="15" onclick="chooseTip(15)">15%</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mesaFields" style="display:none;">
+                    <div class="field-group">
+                        <label class="field-label">🪑 Número de mesa *</label>
+                        <input type="text" class="field-input" id="chkTable" placeholder="Ej. Mesa 5" oninput="persistCheckoutState()">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">💳 Método de pago *</label>
+                    <select class="field-input" id="chkPayment" onchange="handlePaymentChange(); persistCheckoutState();"></select>
+
+                    <div id="cashExtraBox" style="display:none; margin-top:8px;">
+                        <label class="field-label">💵 ¿Con cuánto pagarás? <span class="field-hint">(opcional)</span></label>
+                        <input type="text" class="field-input" id="chkCashWith" placeholder="Ej. Billete de $200" oninput="persistCheckoutState()">
+                    </div>
+
+                    <div id="cardExtraBox" style="display:none; margin-top:8px; background:#EFF6FF; border:2px solid var(--brand-blue); padding:10px 12px; border-radius:12px; font-size:0.83rem; font-weight:700;">
+                        <span id="cardAvailabilityText"></span>
+                    </div>
+
+                    <div class="bank-card-box" id="transferBankBox">
+                        <div style="font-family:'Anton',sans-serif; color:var(--brand-yellow); letter-spacing:0.6px; margin-bottom:6px;">
+                            DATOS BANCARIOS PARA TRANSFERENCIA
+                        </div>
+                        <div id="transferBankText" style="font-size:0.84rem; line-height:1.5; margin-bottom:8px;"></div>
+                        <button type="button" class="btn-adm yellow" onclick="copyTransferDetails()">📋 Copiar datos bancarios</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">💬 Notas <span class="field-hint">(opcional)</span></label>
+                    <input type="text" class="field-input" id="chkNotes" placeholder="Alguna indicación extra..." oninput="persistCheckoutState()">
+                </div>
+
+                <div class="summary-panel" id="finalOrderReview"></div>
+
+                <button type="button" class="btn-wa-send" id="btnSubmitWhatsApp" onclick="submitOrderAndOpenWhatsApp()">
+                    📲 Enviar pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel Administrativo Completo -->
+    <div id="adminOverlay">
+        <aside class="adm-sidebar">
+            <div class="adm-brand">
+                <img id="admSidebarLogo" src="" alt="Logo" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;">
+                <div>
+                    <div style="font-family:'Anton',sans-serif; color:var(--brand-yellow); font-size:1.1rem; letter-spacing:0.6px;">EL SANTO TACO</div>
+                    <small id="admUserEmail" style="font-size:0.72rem; color:#4ADE80;">● Admin</small>
+                </div>
+            </div>
+            <nav class="adm-menu">
+                <button type="button" class="adm-nav-item active" onclick="openAdminTab('dashboard', this)">📊 Dashboard</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('pedidos', this)">
+                    <span>🛎️ Pedidos</span>
+                    <span class="adm-badge" id="admPendingCount">0</span>
+                </button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('historial', this)">📚 Historial Ventas</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('productos', this)">🌮 Productos</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('categorias', this)">📂 Categorías</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('promociones', this)">🏷️ Promociones</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('configuracion', this)">⚙️ Configuración</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('horarios', this)">🕒 Horarios</button>
+                <button type="button" class="adm-nav-item" onclick="openAdminTab('apariencia', this)">🎨 Apariencia</button>
+            </nav>
+            <div class="adm-footer">
+                <button type="button" class="btn-adm yellow" onclick="hideAdminPanel()">👁️ Ver Sitio Público</button>
+                <button type="button" class="btn-adm red" onclick="logoutAdminUser()">🚪 Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <div class="adm-main">
+            <div class="adm-topbar">
+                <h2 id="admCurrentTitle" style="font-family:'Anton',sans-serif; font-size:1.45rem; letter-spacing:0.6px;">DASHBOARD</h2>
+                <button type="button" class="btn-adm dark" onclick="hideAdminPanel()">Volver al Menú</button>
+            </div>
+
+            <div class="adm-body">
+                <!-- A. Dashboard -->
+                <section id="adm-tab-dashboard" class="adm-section active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><small>Ventas Hoy</small><div class="kpi-num" id="kpiDay">$0</div><small id="kpiYesterday">Ayer: $0</small></div>
+                        <div class="kpi-card"><small>Ventas Semana</small><div class="kpi-num" id="kpiWeek">$0</div><small>Últimos 7 días</small></div>
+                        <div class="kpi-card"><small>Ventas Mes</small><div class="kpi-num" id="kpiMonth">$0</div><small>Mes actual</small></div>
+                        <div class="kpi-card"><small>Ticket Promedio</small><div class="kpi-num" id="kpiTicket">$0</div><small id="kpiValidOrders">0 pedidos válidos (excl. cancelados)</small></div>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><small>Pedidos Totales</small><div class="kpi-num" id="kpiTotal">0</div></div>
+                        <div class="kpi-card"><small>En Curso</small><div class="kpi-num" id="kpiInProgress" style="color:var(--brand-red);">0</div></div>
+                        <div class="kpi-card"><small>Completados</small><div class="kpi-num" id="kpiDone" style="color:var(--brand-green);">0</div></div>
+                    </div>
+                    <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                        <div class="adm-box">
+                            <h3 style="margin-bottom:10px;">📈 Ingresos Diarios (Últimos 7 días)</h3>
+                            <canvas id="admSalesChart" height="190"></canvas>
+                        </div>
+                        <div class="adm-box">
+                            <h3 style="margin-bottom:10px;">🏆 Productos Más Vendidos</h3>
+                            <div id="admTopProducts"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- B. Pedidos -->
+                <section id="adm-tab-pedidos" class="adm-section">
+                    <div class="adm-box">
+                        <div class="adm-box-head">
+                            <h3>🛎️ Pedidos en Tiempo Real</h3>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <select id="fltOrdStatus" class="field-input" style="width:auto;" onchange="renderAdmOrders()">
+                                    <option value="Todos">Todos los estados</option>
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="Confirmado">Confirmado</option>
+                                    <option value="En preparación">En preparación</option>
+                                    <option value="Listo para entregar">Listo para entregar</option>
+                                    <option value="Completado">Completado</option>
+                                    <option value="Cancelado">Cancelado</option>
+                                </select>
+                                <input type="date" id="fltOrdDate" class="field-input" style="width:auto;" onchange="renderAdmOrders()">
+                            </div>
+                        </div>
+                        <div id="admOrdersList" class="grid-2"></div>
+                    </div>
+                </section>
+
+                <!-- C. Historial -->
+                <section id="adm-tab-historial" class="adm-section">
+                    <div class="adm-box">
+                        <div class="adm-box-head">
+                            <h3>📚 Historial de Ventas</h3>
+                            <button type="button" class="btn-adm green" onclick="exportOrdersCSV()">📥 Exportar CSV</button>
+                        </div>
+                        <div class="grid-2" style="margin-bottom:12px;">
+                            <input type="text" id="hstClient" class="field-input" placeholder="Buscar cliente..." oninput="renderAdmHistory()">
+                            <input type="text" id="hstOrderNum" class="field-input" placeholder="Buscar # pedido..." oninput="renderAdmHistory()">
+                            <input type="date" id="hstDate" class="field-input" onchange="renderAdmHistory()">
+                            <select id="hstPeriod" class="field-input" onchange="renderAdmHistory()">
+                                <option value="all">Todo el periodo</option>
+                                <option value="day">Hoy</option>
+                                <option value="week">Últimos 7 días</option>
+                                <option value="month">Este mes</option>
+                            </select>
+                            <select id="hstMode" class="field-input" onchange="renderAdmHistory()">
+                                <option value="Todos">Todas las modalidades</option>
+                                <option value="Servicio a domicilio">Servicio a domicilio</option>
+                                <option value="Comer en el establecimiento">Comer en el establecimiento</option>
+                                <option value="Pasar a recoger">Pasar a recoger</option>
+                            </select>
+                            <select id="hstPay" class="field-input" onchange="renderAdmHistory()">
+                                <option value="Todos">Todos los métodos de pago</option>
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Tarjeta">Tarjeta</option>
+                            </select>
+                        </div>
+                        <div style="font-weight:800; margin-bottom:10px;">
+                            Pedidos: <span id="hstCount">0</span> &bull; Ventas válidas: <span id="hstSum" style="color:var(--brand-green);">$0</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="adm-tbl">
+                                <thead>
+                                    <tr><th># Pedido</th><th>Fecha</th><th>Cliente</th><th>Productos</th><th>Modalidad</th><th>Pago</th><th>Total</th><th>Estado</th></tr>
+                                </thead>
+                                <tbody id="hstTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- D. Productos -->
+                <section id="adm-tab-productos" class="adm-section">
+                    <div class="adm-box">
+                        <div class="adm-box-head">
+                            <h3>🌮 Administración de Productos</h3>
+                            <button type="button" class="btn-adm red" onclick="openProductEditor(null)">+ Nuevo Producto</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="adm-tbl">
+                                <thead>
+                                    <tr><th>Orden</th><th>Foto</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+                                </thead>
+                                <tbody id="admProductsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- E. Categorías -->
+                <section id="adm-tab-categorias" class="adm-section">
+                    <div class="adm-box">
+                        <h3 style="margin-bottom:12px;">📂 Administración de Categorías</h3>
+                        <div style="display:flex; gap:8px; margin-bottom:14px;">
+                            <input type="text" id="newCategoryName" class="field-input" placeholder="Nombre de nueva categoría...">
+                            <button type="button" class="btn-adm red" onclick="addCategory()">+ Crear</button>
+                        </div>
+                        <div id="admCategoriesList"></div>
+                    </div>
+                </section>
+
+                <!-- F. Promociones -->
+                <section id="adm-tab-promociones" class="adm-section">
+                    <div class="adm-box">
+                        <div class="adm-box-head">
+                            <h3>🏷️ Promociones</h3>
+                            <button type="button" class="btn-adm red" onclick="openPromoEditor(null)">+ Nueva Promoción</button>
+                        </div>
+                        <div id="admPromosGrid" class="grid-2"></div>
+                    </div>
+                </section>
+
+                <!-- G. Configuración -->
+                <section id="adm-tab-configuracion" class="adm-section">
+                    <div class="adm-box">
+                        <h3 style="margin-bottom:12px;">⚙️ Configuración del Restaurante</h3>
+                        <div class="grid-2">
+                            <div><label class="field-label">Nombre comercial</label><input type="text" id="cfgRestName" class="field-input"></div>
+                            <div><label class="field-label">Eslogan</label><input type="text" id="cfgSlogan" class="field-input"></div>
+                            <div><label class="field-label">Subtítulo</label><input type="text" id="cfgSubtitle" class="field-input"></div>
+                            <div><label class="field-label">WhatsApp (formato México 52...)</label><input type="text" id="cfgWhatsapp" class="field-input"></div>
+                            <div><label class="field-label">Teléfono visible</label><input type="text" id="cfgPhone" class="field-input"></div>
+                            <div><label class="field-label">Dirección</label><input type="text" id="cfgAddress" class="field-input"></div>
+                            <div><label class="field-label">Enlace Google Maps</label><input type="url" id="cfgMapsUrl" class="field-input"></div>
+                            <div><label class="field-label">Costo de envío ($ MXN)</label><input type="number" id="cfgShippingCost" class="field-input" min="0"></div>
+                        </div>
+
+                        <h4 style="margin:16px 0 8px;">Datos Bancarios (Transferencia)</h4>
+                        <div class="grid-2">
+                            <div><label class="field-label">Titular</label><input type="text" id="cfgBankHolder" class="field-input" placeholder="Configurar titular"></div>
+                            <div><label class="field-label">Banco</label><input type="text" id="cfgBankName" class="field-input" placeholder="Configurar banco"></div>
+                            <div><label class="field-label">CLABE o Cuenta</label><input type="text" id="cfgBankClabe" class="field-input" placeholder="Configurar CLABE/cuenta"></div>
+                            <div><label class="field-label">Info adicional transferencia</label><input type="text" id="cfgBankExtra" class="field-input" placeholder="Ej. Enviar comprobante por WhatsApp"></div>
+                        </div>
+
+                        <div style="margin-top:12px;">
+                            <label class="field-label">Información de disponibilidad de pago con Tarjeta</label>
+                            <input type="text" id="cfgCardInfo" class="field-input">
+                        </div>
+
+                        <h4 style="margin:16px 0 8px;">Modalidades y Métodos de Pago Activos</h4>
+                        <div class="toggle-row"><strong>Servicio a domicilio</strong><input type="checkbox" id="cfgSrvDomicilio"></div>
+                        <div class="toggle-row"><strong>Comer en el establecimiento</strong><input type="checkbox" id="cfgSrvLocal"></div>
+                        <div class="toggle-row"><strong>Pasar a recoger</strong><input type="checkbox" id="cfgSrvRecoger"></div>
+                        <div class="toggle-row"><strong>Pago en Efectivo</strong><input type="checkbox" id="cfgPayEfectivo"></div>
+                        <div class="toggle-row"><strong>Pago por Transferencia</strong><input type="checkbox" id="cfgPayTransfer"></div>
+                        <div class="toggle-row"><strong>Pago con Tarjeta</strong><input type="checkbox" id="cfgPayTarjeta"></div>
+
+                        <button type="button" class="btn-adm red" style="margin-top:12px;" onclick="saveRestaurantSettings()">💾 Guardar Configuración</button>
+                    </div>
+                </section>
+
+                <!-- H. Horarios -->
+                <section id="adm-tab-horarios" class="adm-section">
+                    <div class="adm-box">
+                        <h3 style="margin-bottom:12px;">🕒 Horarios y Estado del Restaurante (America/Merida)</h3>
+                        <div class="toggle-row">
+                            <strong>Modo de apertura</strong>
+                            <select id="cfgOpenMode" class="field-input" style="width:auto;">
+                                <option value="auto">🕒 Automático según horario</option>
+                                <option value="open">🟢 Abrir manualmente</option>
+                                <option value="closed">🔴 Cerrar manualmente</option>
+                            </select>
+                        </div>
+                        <div class="toggle-row">
+                            <strong>Bloquear pedidos cuando esté cerrado</strong>
+                            <input type="checkbox" id="cfgBlockClosed">
+                        </div>
+                        <div id="admWeeklySchedule"></div>
+                        <button type="button" class="btn-adm red" style="margin-top:12px;" onclick="saveScheduleSettings()">💾 Guardar Horarios</button>
+                    </div>
+                </section>
+
+                <!-- I. Apariencia -->
+                <section id="adm-tab-apariencia" class="adm-section">
+                    <div class="adm-box">
+                        <h3 style="margin-bottom:12px;">🎨 Personalización Visual</h3>
+                        <div class="grid-2">
+                            <div><label class="field-label">Color Principal (Rojo)</label><input type="color" id="uiColRed" class="field-input" style="height:44px;"></div>
+                            <div><label class="field-label">Color Secundario (Amarillo)</label><input type="color" id="uiColYellow" class="field-input" style="height:44px;"></div>
+                            <div><label class="field-label">Color Acento (Azul)</label><input type="color" id="uiColBlue" class="field-input" style="height:44px;"></div>
+                        </div>
+                        <div style="margin-top:12px;"><label class="field-label">Mensaje de bienvenida</label><textarea id="uiWelcomeMsg" class="field-input" rows="2"></textarea></div>
+                        <div class="grid-2" style="margin-top:12px;">
+                            <div>
+                                <label class="field-label">Logotipo Oficial (Subir a Firebase Storage o URL)</label>
+                                <input type="text" id="uiLogoUrl" class="field-input" placeholder="logo-santo-taco.jpeg">
+                                <input type="file" id="uiLogoFile" accept="image/*" style="margin-top:6px;" onchange="uploadImageToStorage(this, 'uiLogoUrl', 'branding')">
+                            </div>
+                            <div>
+                                <label class="field-label">Imagen Máscara / Portada (Subir o URL)</label>
+                                <input type="text" id="uiMaskUrl" class="field-input" placeholder="mascara-roja.jpeg">
+                                <input type="file" id="uiMaskFile" accept="image/*" style="margin-top:6px;" onchange="uploadImageToStorage(this, 'uiMaskUrl', 'branding')">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-adm red" style="margin-top:14px;" onclick="saveAppearanceSettings()">💾 Guardar Apariencia</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editor Producto -->
+    <div class="modal-overlay" id="prodEditorModal" style="z-index:270;" onclick="closeModalOnBackdrop(event, 'prodEditorModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="peModalTitle">Producto</h3>
+                <button type="button" class="btn-close-modal" onclick="closeModal('prodEditorModal')">✕</button>
+            </div>
+            <input type="hidden" id="peId">
+            <div class="field-group"><label class="field-label">Nombre *</label><input type="text" id="peName" class="field-input"></div>
+            <div class="grid-2">
+                <div class="field-group"><label class="field-label">Categoría *</label><select id="peCategory" class="field-input"></select></div>
+                <div class="field-group"><label class="field-label">Precio ($ MXN) *</label><input type="number" id="pePrice" class="field-input" min="0" step="any"></div>
+            </div>
+            <div class="grid-2">
+                <div class="field-group"><label class="field-label">Orden</label><input type="number" id="peOrder" class="field-input" min="1" value="1"></div>
+                <div class="field-group">
+                    <label class="field-label">Fotografía (URL o subir a Firebase Storage)</label>
+                    <input type="text" id="peImage" class="field-input">
+                    <input type="file" accept="image/*" style="margin-top:6px;" onchange="uploadImageToStorage(this, 'peImage', 'productos')">
+                </div>
+            </div>
+            <div class="field-group"><label class="field-label">Descripción</label><textarea id="peDesc" class="field-input" rows="2"></textarea></div>
+            <div class="field-group"><label class="field-label">Ingredientes (separados por coma)</label><input type="text" id="peIngredients" class="field-input"></div>
+            <div class="field-group"><label class="field-label">Opciones exclusivas (separadas por coma)</label><input type="text" id="peSingleOpts" class="field-input" placeholder="Ej. Arroz, Papa con chorizo"></div>
+            <div class="field-group"><label class="field-label">Opciones múltiples (separadas por coma)</label><input type="text" id="peMultiOpts" class="field-input" placeholder="Ej. Chipotle, Rajas"></div>
+            <div class="toggle-row"><strong>Personalizable</strong><input type="checkbox" id="peCustomizable" checked></div>
+            <div class="toggle-row"><strong>Destacado</strong><input type="checkbox" id="peFeatured"></div>
+            <div class="toggle-row"><strong>Agotado</strong><input type="checkbox" id="peSoldOut"></div>
+            <div class="toggle-row"><strong>Activo</strong><input type="checkbox" id="peActive" checked></div>
+            <button type="button" class="btn-lucha-primary" style="width:100%;" onclick="saveProductEditor()">💾 Guardar Producto</button>
+        </div>
+    </div>
+
+    <!-- Modal Editor Promoción -->
+    <div class="modal-overlay" id="promoEditorModal" style="z-index:270;" onclick="closeModalOnBackdrop(event, 'promoEditorModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="prmModalTitle">Promoción</h3>
+                <button type="button" class="btn-close-modal" onclick="closeModal('promoEditorModal')">✕</button>
+            </div>
+            <input type="hidden" id="prmId">
+            <div class="field-group"><label class="field-label">Título *</label><input type="text" id="prmTitleInput" class="field-input"></div>
+            <div class="field-group"><label class="field-label">Descripción</label><input type="text" id="prmDescInput" class="field-input"></div>
+            <div class="field-group"><label class="field-label">Descuento / Precio Promocional</label><input type="text" id="prmDiscountInput" class="field-input" placeholder="Ej. 2x1 o $120 Combo"></div>
+            <div class="field-group">
+                <label class="field-label">Imagen Promocional (URL o Firebase Storage)</label>
+                <input type="text" id="prmImageInput" class="field-input">
+                <input type="file" accept="image/*" style="margin-top:6px;" onchange="uploadImageToStorage(this, 'prmImageInput', 'promociones')">
+            </div>
+            <div class="grid-2">
+                <div class="field-group"><label class="field-label">Inicio</label><input type="date" id="prmStartInput" class="field-input"></div>
+                <div class="field-group"><label class="field-label">Fin</label><input type="date" id="prmEndInput" class="field-input"></div>
+            </div>
+            <div class="toggle-row"><strong>Activa</strong><input type="checkbox" id="prmActiveInput" checked></div>
+            <button type="button" class="btn-lucha-primary" style="width:100%;" onclick="savePromoEditor()">💾 Guardar Promoción</button>
+        </div>
+    </div>
+
+    <div class="toast-alert" id="toastAlert"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+    getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc,
+    onSnapshot, query, orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+// =========================================================================
+// CONFIGURACIÓN DE FIREBASE (Pega aquí tus credenciales de Firebase Console)
+// =========================================================================
+const firebaseConfig = {
+    apiKey: "AIzaSyBRwXKcIqE1stJouoq8NvgurbyV5keEyNs",
+    authDomain: "el-santo-taco.firebaseapp.com",
+    projectId: "el-santo-taco",
+    storageBucket: "el-santo-taco.firebasestorage.app",
+    messagingSenderId: "456124310072",
+    appId: "1:456124310072:web:9116668f30df083406fccd"
+};
+
+// =========================================================================
+// CATÁLOGO DE IMÁGENES (Cambia aquí las rutas o URLs de cada imagen)
+// =========================================================================
+const IMAGENES_SITIO = {
+    // Marca y Portada
+    logo: "WhatsApp Image 2026-11-30 at 5.57.30 PM_2.jpeg",
+    mascaraPortada: "WhatsApp Image 2026-11-30 at 6.47.23 PM_2.jpeg",
+
+    // 1. Tacos de Guisado
+    tacoChicharronVerde: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80",
+    tacoChileRelleno: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=800&q=80",
+    tacoTingaPollo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+    tacoChuletaHawaiana: "https://images.unsplash.com/photo-1624300629298-e9de39c13be5?auto=format&fit=crop&w=800&q=80",
+    tacoChicharronPrensado: "https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=800&q=80",
+    tacoHuevoEstrellado: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=80",
+    tacoHuevoSalsaVerde: "https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&fit=crop&w=800&q=80",
+    tacoBistec: "https://images.unsplash.com/photo-1504544750208-dc0358e63f7f?auto=format&fit=crop&w=800&q=80",
+    tacoPicadillo: "https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&w=800&q=80",
+
+    // 2. Gringas
+    gringa: "https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=800&q=80",
+
+    // 3. Tacos de Carne Asada
+    tacoCarneAsada: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=800&q=80",
+
+    // 4. Tortas Campeonas
+    tortaElSanto: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+    tortaSuperPorky: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+    tortaLaSuper: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80",
+    tortaLaMistico: "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=800&q=80",
+    tortaElKemonito: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80",
+    tortaOctagon: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
+
+    // 5. Bebidas y Aguas
+    pepsi3L: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=800&q=80",
+    pepsi15L: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80",
+    pepsiLata: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=800&q=80",
+    pepsiBlack: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=800&q=80",
+    manzanita: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=800&q=80",
+    sevenUp: "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=800&q=80",
+    jarritoTutifruti: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+    jarritoPina: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=80",
+    squirtToronja: "https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=800&q=80",
+    aguaMineral: "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80",
+    aguaMineralLimon: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+    aguaNatural: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=800&q=80",
+    teHelado: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80",
+    aguaNaranja: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",
+    aguaHorchata: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=800&q=80",
+    aguaJamaica: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80"
+};
+
+let app = null, auth = null, db = null, storage = null, firebaseReady = false;
+if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+    try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        storage = getStorage(app);
+        firebaseReady = true;
+    } catch (e) {
+        console.error("Error inicializando Firebase:", e);
+    }
+}
+
+const ADMIN_COMMAND = "/adminsantotaco9962";
+
+const DEFAULT_CATEGORIES = [
+    { id: "cat-1", nombre: "Tacos de guisado", orden: 1, activa: true, icono: "🌮" },
+    { id: "cat-2", nombre: "Gringas", orden: 2, activa: true, icono: "🧀" },
+    { id: "cat-3", nombre: "Tacos de carne asada", orden: 3, activa: true, icono: "🔥" },
+    { id: "cat-4", nombre: "Tortas Campeonas", orden: 4, activa: true, icono: "🏆" },
+    { id: "cat-5", nombre: "Bebidas y aguas", orden: 5, activa: true, icono: "🥤" }
+];
+
+const DEFAULT_WEEKLY = {
+    Mon: { label: "Lunes", enabled: true, open: "08:00", close: "22:00" },
+    Tue: { label: "Martes", enabled: true, open: "08:00", close: "22:00" },
+    Wed: { label: "Miércoles", enabled: true, open: "08:00", close: "22:00" },
+    Thu: { label: "Jueves", enabled: true, open: "08:00", close: "22:00" },
+    Fri: { label: "Viernes", enabled: true, open: "08:00", close: "22:00" },
+    Sat: { label: "Sábado", enabled: true, open: "08:00", close: "22:00" },
+    Sun: { label: "Domingo", enabled: true, open: "08:00", close: "22:00" }
+};
+
+const DEFAULT_CONFIG = {
+    restaurante: "EL SANTO TACO",
+    eslogan: "HECHOS CON AMOR",
+    subtitulo: "TACOS Y TORTAS",
+    whatsapp: "529845093965",
+    telefonoVisible: "984 509 3965",
+    direccion: "Servicio a domicilio y en local — El Santo Taco",
+    googleMapsUrl: "https://maps.app.goo.gl/KKHgfHnQ37a3UKsZ6",
+    modoApertura: "auto",
+    bloquearSiCerrado: true,
+    horarioSemanal: structuredClone(DEFAULT_WEEKLY),
+    servicios: {
+        domicilio: true,
+        comerEnLocal: true,
+        recoger: true,
+        costoEnvio: 0
+    },
+    pagos: {
+        efectivo: true,
+        transferencia: true,
+        tarjeta: true,
+        infoTarjeta: "Aceptamos tarjetas Visa, Mastercard y American Express (consulta disponibilidad al confirmar).",
+        datosBancarios: {
+            titular: "",
+            banco: "",
+            clabe: "",
+            extra: ""
+        }
+    },
+    apariencia: {
+        primaryColor: "#FF4525",
+        secondaryColor: "#FFD900",
+        blueColor: "#2892FF",
+        welcomeText: "¡Bienvenido al ring del sabor! Disfruta nuestros Tacos de Guisado con arroz o papa con chorizo, Gringas con queso derretido, Tacos de Carne Asada y nuestras 6 Tortas Campeonas con chipotle o rajas sin costo extra.",
+        logoUrl: IMAGENES_SITIO.logo,
+        maskUrl: IMAGENES_SITIO.mascaraPortada
+    }
+};
+
+const GUISADOS_MENU = [
+    "Chicharrón en salsa verde",
+    "Chile relleno de queso con jamón y de atún",
+    "Tinga de pollo",
+    "Chuleta a la hawaiana",
+    "Chicharrón prensado",
+    "Huevo estrellado",
+    "Huevo en salsa verde",
+    "Bistec",
+    "Picadillo"
+];
+
+const INITIAL_PRODUCTS = [
+    // 1. Tacos de guisado ($28, sin ingredientes extra inventados; guarnición incluida: arroz o papa con chorizo)
+    ...[
+        ["gui-1", "Taco de chicharrón en salsa verde", IMAGENES_SITIO.tacoChicharronVerde],
+        ["gui-2", "Taco de chile relleno de queso con jamón y de atún", IMAGENES_SITIO.tacoChileRelleno],
+        ["gui-3", "Taco de tinga de pollo", IMAGENES_SITIO.tacoTingaPollo],
+        ["gui-4", "Taco de chuleta a la hawaiana", IMAGENES_SITIO.tacoChuletaHawaiana],
+        ["gui-5", "Taco de chicharrón prensado", IMAGENES_SITIO.tacoChicharronPrensado],
+        ["gui-6", "Taco de huevo estrellado", IMAGENES_SITIO.tacoHuevoEstrellado],
+        ["gui-7", "Taco de huevo en salsa verde", IMAGENES_SITIO.tacoHuevoSalsaVerde],
+        ["gui-8", "Taco de bistec", IMAGENES_SITIO.tacoBistec],
+        ["gui-9", "Taco de picadillo", IMAGENES_SITIO.tacoPicadillo]
+    ].map(([id, nombre, img], idx) => ({
+        id,
+        orden: idx + 1,
+        categoria: "Tacos de guisado",
+        nombre,
+        descripcion: "Todos los tacos de guisado incluyen arroz o papa con chorizo.",
+        precio: 28,
+        imagen: img,
+        ingredientes: [],
+        opcionesExclusivas: { titulo: "Guarnición incluida", opciones: ["Arroz", "Papa con chorizo"] },
+        opcionesMultiples: null,
+        personalizable: true,
+        destacado: idx === 0,
+        agotado: false,
+        activo: true
+    })),
+
+    // 2. Gringas ($38)
+    {
+        id: "gri-1",
+        orden: 10,
+        categoria: "Gringas",
+        nombre: "Gringa",
+        descripcion: "Tortilla de harina con queso derretido y tu guisado favorito.",
+        precio: 38,
+        imagen: IMAGENES_SITIO.gringa,
+        ingredientes: ["Tortilla de harina", "Queso derretido"],
+        opcionesExclusivas: { titulo: "Elige tu guisado favorito", opciones: [...GUISADOS_MENU] },
+        opcionesMultiples: null,
+        personalizable: true,
+        destacado: true,
+        agotado: false,
+        activo: true
+    },
+
+    // 3. Tacos de carne asada ($28)
+    {
+        id: "asa-1",
+        orden: 11,
+        categoria: "Tacos de carne asada",
+        nombre: "Taco de carne asada",
+        descripcion: "Suaves, jugosos y con todo el sabor de la carne asada.",
+        precio: 28,
+        imagen: IMAGENES_SITIO.tacoCarneAsada,
+        ingredientes: [],
+        opcionesExclusivas: null,
+        opcionesMultiples: null,
+        personalizable: true,
+        destacado: true,
+        agotado: false,
+        activo: true
+    },
+
+    // 4. Tortas Campeonas (chipotle o rajas sin costo adicional)
+    {
+        id: "tor-1",
+        orden: 12,
+        categoria: "Tortas Campeonas",
+        nombre: "EL SANTO",
+        descripcion: "Milanesa de res, mayonesa, queso fundido, jitomate, cebolla y aguacate. La campeona de la casa, la que da nombre al ring.",
+        precio: 70,
+        imagen: IMAGENES_SITIO.tortaElSanto,
+        ingredientes: ["Milanesa de res", "Mayonesa", "Queso fundido", "Jitomate", "Cebolla", "Aguacate"],
+        opcionesExclusivas: null,
+        opcionesMultiples: { titulo: "Elige chipotle o rajas (sin costo extra)", opciones: ["Chipotle", "Rajas"] },
+        personalizable: true,
+        destacado: true,
+        agotado: false,
+        activo: true
+    },
+    {
+        id: "tor-2",
+        orden: 13,
+        categoria: "Tortas Campeonas",
+        nombre: "LA SÚPER PORKY",
+        descripcion: "Milanesa de puerco, mayonesa, queso fundido, jitomate, cebolla y aguacate. Crujiente, jugosa y sin pedir esquina.",
+        precio: 70,
+        imagen: IMAGENES_SITIO.tortaSuperPorky,
+        ingredientes: ["Milanesa de puerco", "Mayonesa", "Queso fundido", "Jitomate", "Cebolla", "Aguacate"],
+        opcionesExclusivas: null,
+        opcionesMultiples: { titulo: "Elige chipotle o rajas (sin costo extra)", opciones: ["Chipotle", "Rajas"] },
+        personalizable: true,
+        destacado: false,
+        agotado: false,
+        activo: true
+    },
+    {
+        id: "tor-3",
+        orden: 14,
+        categoria: "Tortas Campeonas",
+        nombre: "LA SÚPER",
+        descripcion: "Carne adobada de cerdo, mayonesa, queso fundido, cebolla caramelizada, repollo y aguacate. La de sabor bravo, con su toque picosito.",
+        precio: 70,
+        imagen: IMAGENES_SITIO.tortaLaSuper,
+        ingredientes: ["Carne adobada de cerdo", "Mayonesa", "Queso fundido", "Cebolla caramelizada", "Repollo", "Aguacate"],
+        opcionesExclusivas: null,
+        opcionesMultiples: { titulo: "Elige chipotle o rajas (sin costo extra)", opciones: ["Chipotle", "Rajas"] },
+        personalizable: true,
+        destacado: true,
+        agotado: false,
+        activo: true
+    },
+    {
+        id: "tor-4",
+        orden: 15,
+        categoria: "Tortas Campeonas",
+        nombre: "LA MÍSTICO",
+        descripcion: "Milanesa de pollo, mayonesa, queso fundido, jitomate, cebolla y aguacate. Ligera en la entrada, contundente en el sabor.",
+        precio: 70,
+        imagen: IMAGENES_SITIO.tortaLaMistico,
+        ingredientes: ["Milanesa de pollo", "Mayonesa", "Queso fundido", "Jitomate", "Cebolla", "Aguacate"],
+        opcionesExclusivas: null,
+        opcionesMultiples: { titulo: "Elige chipotle o rajas (sin costo extra)", opciones: ["Chipotle", "Rajas"] },
+        personalizable: true,
+        destacado: false,
+        agotado: false,
+        activo: true
+    },
+    {
+        id: "tor-5",
+        orden: 16,
+        categoria: "Tortas Campeonas",
+        nombre: "EL KEMONITO",
+        descripcion: "Huevo con chorizo, queso fundido, cebolla y aguacate. El más pequeño de nombre y el más querido de la afición.",
+        precio: 60,
+        imagen: IMAGENES_SITIO.tortaElKemonito,
+        ingredientes: ["Huevo con chorizo", "Queso fundido", "Cebolla", "Aguacate"],
+        opcionesExclusivas: null,
+        opcionesMultiples: { titulo: "Elige chipotle o rajas (sin costo extra)", opciones: ["Chipotle", "Rajas"] },
+        personalizable: true,
+        destacado: false,
+        agotado: false,
+        activo: true
+    },
+    {
+        id: "tor-6",
+        orden: 17,
+        categoria: "Tortas Campeonas",
+        nombre: "OCTAGON",
+        descripcion: "Pollo asado, jamón, salchicha, tomate, cebolla, queso fundido y lechuga. La nueva campeona que entra al ring con todo.",
+        precio: 70,
+        imagen: IMAGENES_SITIO.tortaOctagon,
+        ingredientes: ["Pollo asado", "Jamón", "Salchicha", "Tomate", "Cebolla", "Queso fundido", "Lechuga"],
+        opcionesExclusivas: null,
+        opcionesMultiples: { titulo: "Elige chipotle o rajas (sin costo extra)", opciones: ["Chipotle", "Rajas"] },
+        personalizable: true,
+        destacado: false,
+        agotado: false,
+        activo: true
+    },
+
+    // 5. Bebidas y aguas
+    ...[
+        ["beb-1", "Pepsi de 3 litros", 65, IMAGENES_SITIO.pepsi3L],
+        ["beb-2", "Pepsi de 1.5 litros", 40, IMAGENES_SITIO.pepsi15L],
+        ["beb-3", "Pepsi", 25, IMAGENES_SITIO.pepsiLata],
+        ["beb-4", "Pepsi Black", 25, IMAGENES_SITIO.pepsiBlack],
+        ["beb-5", "Manzanita", 25, IMAGENES_SITIO.manzanita],
+        ["beb-6", "7 Up", 25, IMAGENES_SITIO.sevenUp],
+        ["beb-7", "Jarrito de Tutifruti", 25, IMAGENES_SITIO.jarritoTutifruti],
+        ["beb-8", "Jarrito de piña", 25, IMAGENES_SITIO.jarritoPina],
+        ["beb-9", "Squirt toronja", 25, IMAGENES_SITIO.squirtToronja],
+        ["beb-10", "Agua mineral", 25, IMAGENES_SITIO.aguaMineral],
+        ["beb-11", "Agua mineral con limón", 25, IMAGENES_SITIO.aguaMineralLimon],
+        ["beb-12", "Agua natural", 25, IMAGENES_SITIO.aguaNatural],
+        ["beb-13", "Té", 25, IMAGENES_SITIO.teHelado],
+        ["beb-14", "Naranja", 25, IMAGENES_SITIO.aguaNaranja],
+        ["beb-15", "Horchata", 25, IMAGENES_SITIO.aguaHorchata],
+        ["beb-16", "Jamaica", 25, IMAGENES_SITIO.aguaJamaica]
+    ].map(([id, nombre, precio, img], i) => ({
+        id,
+        orden: 18 + i,
+        categoria: "Bebidas y aguas",
+        nombre,
+        descripcion: "",
+        precio,
+        imagen: img,
+        ingredientes: [],
+        opcionesExclusivas: null,
+        opcionesMultiples: null,
+        personalizable: false,
+        destacado: false,
+        agotado: false,
+        activo: true
+    }))
+];
+
+function escHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function escJs(val) {
+    return String(val ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function readLocalStorage(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+        return fallback;
+    }
+}
+
+function writeLocalStorage(key, val) {
+    try {
+        localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+}
+
+let config = {
+    ...structuredClone(DEFAULT_CONFIG),
+    ...readLocalStorage("est2_config", {}),
+    horarioSemanal: { ...structuredClone(DEFAULT_WEEKLY), ...(readLocalStorage("est2_config", {}).horarioSemanal || {}) },
+    servicios: { ...DEFAULT_CONFIG.servicios, ...(readLocalStorage("est2_config", {}).servicios || {}) },
+    pagos: {
+        ...DEFAULT_CONFIG.pagos,
+        ...(readLocalStorage("est2_config", {}).pagos || {}),
+        datosBancarios: { ...DEFAULT_CONFIG.pagos.datosBancarios, ...((readLocalStorage("est2_config", {}).pagos || {}).datosBancarios || {}) }
+    },
+    apariencia: { ...DEFAULT_CONFIG.apariencia, ...(readLocalStorage("est2_config", {}).apariencia || {}) }
+};
+
+let categories = readLocalStorage("est2_categories", structuredClone(DEFAULT_CATEGORIES));
+let products = readLocalStorage("est4_products", structuredClone(INITIAL_PRODUCTS));
+if (!Array.isArray(products) || products.length === 0) {
+    products = structuredClone(INITIAL_PRODUCTS);
+}
+let promotions = readLocalStorage("est2_promotions", []);
+let orders = readLocalStorage("est2_orders", []);
+let cart = readLocalStorage("est2_cart", []);
+
+let currentView = "inicio";
+let currentCustomItem = null;
+let selectedExclusiveOption = "";
+let selectedPrepStyle = "Con todo";
+let selectedMultiSet = new Set();
+let removedIngredientsSet = new Set();
+let modalQuantity = 1;
+let selectedTipPercent = 0;
+let currentAuthUser = null;
+let adminPanelUnlocked = sessionStorage.getItem("est_adm_unlocked") === "1";
+let salesChartInstance = null;
+let isSubmittingOrder = false;
+
+const DRAFT_KEY = "est2_checkout_draft";
+
+window.persistCheckoutState = function () {
+    writeLocalStorage(DRAFT_KEY, {
+        name: document.getElementById("chkName")?.value || "",
+        mode: document.getElementById("chkMode")?.value || "",
+        address: document.getElementById("chkAddress")?.value || "",
+        references: document.getElementById("chkReferences")?.value || "",
+        table: document.getElementById("chkTable")?.value || "",
+        payment: document.getElementById("chkPayment")?.value || "",
+        cashWith: document.getElementById("chkCashWith")?.value || "",
+        notes: document.getElementById("chkNotes")?.value || "",
+        tip: selectedTipPercent
+    });
+};
+
+function toast(msg) {
+    const el = document.getElementById("toastAlert");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => { el.style.display = "none"; }, 3200);
+}
+
+function parseTimeMinutes(hhmm) {
+    const [h, m] = String(hhmm || "00:00").split(":").map(Number);
+    return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+}
+
+function checkStoreIsOpen() {
+    if (config.modoApertura === "open") return true;
+    if (config.modoApertura === "closed") return false;
+    try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Merida",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(new Date());
+        const wd = parts.find(p => p.type === "weekday")?.value || "";
+        const hr = Number(parts.find(p => p.type === "hour")?.value ?? 0);
+        const mn = Number(parts.find(p => p.type === "minute")?.value ?? 0);
+        const rule = config.horarioSemanal?.[wd];
+        if (!rule || !rule.enabled) return false;
+        const nowMin = hr * 60 + mn;
+        const openMin = parseTimeMinutes(rule.open);
+        const closeMin = parseTimeMinutes(rule.close);
+        return closeMin > openMin ? (nowMin >= openMin && nowMin < closeMin) : (nowMin >= openMin || nowMin < closeMin);
+    } catch (_) {
+        return true;
+    }
+}
+
+function getScheduleText() {
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const active = days.filter(d => config.horarioSemanal?.[d]?.enabled);
+    if (!active.length) return "Cerrado";
+    const first = config.horarioSemanal[active[0]];
+    const sameAll = active.every(d => config.horarioSemanal[d].open === first.open && config.horarioSemanal[d].close === first.close);
+    if (sameAll) {
+        return `${active.length === 7 ? "Lun - Dom" : active.map(d => config.horarioSemanal[d].label.slice(0, 3)).join(", ")}: ${first.open} – ${first.close}`;
+    }
+    return active.map(d => `${config.horarioSemanal[d].label.slice(0, 3)} ${config.horarioSemanal[d].open}-${config.horarioSemanal[d].close}`).join(" | ");
+}
+
+function renderPublicHeaderAndInfo() {
+    const ap = config.apariencia || DEFAULT_CONFIG.apariencia;
+    document.documentElement.style.setProperty("--brand-red", ap.primaryColor || "#FF4525");
+    document.documentElement.style.setProperty("--brand-yellow", ap.secondaryColor || "#FFD900");
+    document.documentElement.style.setProperty("--brand-blue", ap.blueColor || "#2892FF");
+
+    const logoSrc = ap.logoUrl || IMAGENES_SITIO.logo;
+    const maskSrc = ap.maskUrl || IMAGENES_SITIO.mascaraPortada;
+
+    document.getElementById("topbarLogo").src = logoSrc;
+    document.getElementById("heroMainLogo").src = logoSrc;
+    document.getElementById("admSidebarLogo").src = logoSrc;
+    document.getElementById("heroMaskImg").src = maskSrc;
+
+    document.getElementById("topbarTitle").textContent = config.restaurante || "EL SANTO TACO";
+    document.getElementById("topbarSub").textContent = `${config.subtitulo || "Tacos y Tortas"} • ${config.eslogan || "Hechos con amor"}`;
+    document.getElementById("heroLoveText").textContent = `★ ${config.eslogan || "HECHOS CON AMOR"} ★`;
+    document.getElementById("heroBrandTitle").textContent = config.restaurante || "EL SANTO TACO";
+    document.getElementById("heroSubBanner").textContent = config.subtitulo || "TACOS Y TORTAS";
+    document.getElementById("heroWelcomeCopy").textContent = ap.welcomeText || "";
+
+    const schedText = getScheduleText();
+    const isOpen = checkStoreIsOpen();
+    const chip = document.getElementById("storeStatusChip");
+    const closedBanner = document.getElementById("closedBanner");
+
+    if (isOpen) {
+        chip.textContent = "● Abierto";
+        chip.className = "status-chip open";
+        closedBanner.classList.remove("visible");
+    } else {
+        chip.textContent = "● Cerrado";
+        chip.className = "status-chip closed";
+        document.getElementById("closedScheduleText").textContent = schedText;
+        closedBanner.classList.add("visible");
+    }
+
+    document.getElementById("heroContactStrip").innerHTML = `
+        <span>🕒 ${escHtml(schedText)}</span>
+        <span>📲 WhatsApp: ${escHtml(config.telefonoVisible)}</span>
+    `;
+
+    document.getElementById("infoAddress").textContent = config.direccion;
+    document.getElementById("infoScheduleAndPhone").innerHTML = `
+        <span>🕒 ${escHtml(schedText)} (America/Merida)</span>
+        <span>📲 ${escHtml(config.telefonoVisible)}</span>
+    `;
+    const mapsUrl = /^https?:\/\//i.test(config.googleMapsUrl) ? config.googleMapsUrl : "https://maps.app.goo.gl/KKHgfHnQ37a3UKsZ6";
+    document.getElementById("infoMapsBtn").href = mapsUrl;
+
+    renderNavigationTabs();
+    if (currentView !== "inicio") {
+        renderPublicPromos();
+        renderCatalogSection();
+    }
+}
+
+function isProductCustomizable(item) {
+    if (!item) return false;
+    if (item.personalizable === false) return false;
+    if (item.categoria !== "Bebidas y aguas") return true;
+    if (item.personalizable === true) return true;
+    const hasIngs = Array.isArray(item.ingredientes) && item.ingredientes.length > 0;
+    const hasEx = Boolean(item.opcionesExclusivas?.opciones?.length);
+    const hasMx = Boolean(item.opcionesMultiples?.opciones?.length);
+    return hasIngs || hasEx || hasMx;
+}
+
+function isEdibleFood(item) {
+    if (!item) return false;
+    const cat = String(item.categoria || "").toLowerCase();
+    return cat !== "bebidas y aguas" && !cat.includes("bebida") && !cat.includes("agua");
+}
+
+function getAllCategoriesOrdered() {
+    return [...categories].sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99));
+}
+
+function renderNavigationTabs() {
+    const activeCats = getAllCategoriesOrdered().filter(c => c.activa !== false);
+    const tabs = [
+        { id: "inicio", label: "🏠 Inicio" },
+        { id: "menu", label: "📋 Ver Menú" },
+        ...activeCats.map(c => ({ id: "cat:" + c.nombre, label: `${c.icono || "🍽️"} ${c.nombre}` })),
+        { id: "promociones", label: "🏷️ Promociones" },
+        { id: "info", label: "📍 Información" }
+    ];
+    document.getElementById("mainNavTabs").innerHTML = tabs.map(t => `
+        <button type="button" class="nav-pill ${currentView === t.id ? "active" : ""}" onclick="navigateView('${escJs(t.id)}')">
+            ${escHtml(t.label)}
+        </button>
+    `).join("");
+}
+
+window.navigateView = function (viewId) {
+    currentView = viewId;
+    renderNavigationTabs();
+
+    const hero = document.getElementById("heroSection");
+    const main = document.getElementById("mainContentArea");
+    const promosWrap = document.getElementById("promosSectionWrap");
+    const catWrap = document.getElementById("catalogSectionWrap");
+    const infoWrap = document.getElementById("restaurantInfoSection");
+
+    if (viewId === "inicio") {
+        document.body.classList.remove("view-menu-mode");
+        hero.style.display = "block";
+        main.style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+    }
+
+    document.body.classList.add("view-menu-mode");
+    hero.style.display = "none";
+    main.style.display = "block";
+
+    if (viewId === "promociones") {
+        promosWrap.style.display = "block";
+        catWrap.style.display = "none";
+        infoWrap.style.display = "none";
+        renderPublicPromos();
+    } else if (viewId === "info") {
+        promosWrap.style.display = "none";
+        catWrap.style.display = "none";
+        infoWrap.style.display = "block";
+    } else {
+        promosWrap.style.display = "block";
+        catWrap.style.display = "block";
+        infoWrap.style.display = "block";
+        renderPublicPromos();
+        renderCatalogSection();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function renderPublicPromos() {
+    const today = new Date().toISOString().slice(0, 10);
+    const activePromos = promotions.filter(p => {
+        if (!p || !p.activa) return false;
+        if (p.inicio && today < p.inicio) return false;
+        if (p.fin && today > p.fin) return false;
+        return true;
+    });
+    const wrap = document.getElementById("promosSectionWrap");
+    if (!activePromos.length) {
+        wrap.innerHTML = currentView === "promociones"
+            ? `<div class="adm-box" style="text-align:center; padding:32px;"><h3>🏷️ Próximamente nuevas promociones campeonas</h3></div>`
+            : "";
+        return;
+    }
+    wrap.innerHTML = `
+        <div class="promos-grid">
+            ${activePromos.map(p => `
+                <div class="promo-banner">
+                    ${p.imagen ? `<img src="${escHtml(p.imagen)}" alt="" style="width:68px; height:68px; border-radius:14px; object-fit:cover; border:2px solid var(--brand-yellow); flex-shrink:0;">` : `<div style="font-size:2rem;">🏆</div>`}
+                    <div>
+                        ${p.descuento ? `<span class="promo-badge">${escHtml(p.descuento)}</span>` : ""}
+                        <h3 style="font-family:'Fredoka',sans-serif; color:var(--brand-yellow); font-size:1.1rem;">${escHtml(p.titulo)}</h3>
+                        <p style="font-size:0.82rem; color:#E5E7EB;">${escHtml(p.descripcion || "")}</p>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+function renderCatalogSection() {
+    const wrap = document.getElementById("catalogSectionWrap");
+    const activeCatNames = getAllCategoriesOrdered().filter(c => c.activa !== false).map(c => c.nombre);
+    const visibleProducts = products.filter(p => p.activo !== false && activeCatNames.includes(p.categoria));
+
+    let filtered = visibleProducts;
+    if (currentView.startsWith("cat:")) {
+        const targetCat = currentView.slice(4);
+        filtered = visibleProducts.filter(p => p.categoria === targetCat);
+    }
+
+    if (!filtered.length) {
+        wrap.innerHTML = `<p style="text-align:center; padding:40px; font-weight:800; color:var(--text-muted);">No hay productos disponibles en esta categoría.</p>`;
+        return;
+    }
+
+    const grouped = {};
+    filtered.forEach(p => {
+        if (!grouped[p.categoria]) grouped[p.categoria] = [];
+        grouped[p.categoria].push(p);
+    });
+
+    const orderedCatKeys = [
+        ...activeCatNames.filter(name => grouped[name]),
+        ...Object.keys(grouped).filter(name => !activeCatNames.includes(name))
+    ];
+
+    wrap.innerHTML = orderedCatKeys.map(catName => {
+        const catObj = categories.find(c => c.nombre === catName);
+        const icon = catObj?.icono || "🍽️";
+        const items = grouped[catName].sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
+
+        let extraHeaderHtml = "";
+        if (catName === "Tortas Campeonas") {
+            extraHeaderHtml = `
+                <div class="campeonas-banner">
+                    <h3>🏆 TORTAS CAMPEONAS</h3>
+                    <p style="font-size:0.88rem; color:#E5E7EB; margin-top:4px;">
+                        Seis campeonas, un solo ring: el de tu mesa. Pan dorado, queso fundido y el aguacate que nunca falta, preparados al momento y con el sabor que ya conoces.
+                    </p>
+                    <div class="campeonas-salsa-alert">🌶️ TODAS NUESTRAS TORTAS VAN CON CHIPOTLE O RAJAS, A ELEGIR (SIN COSTO EXTRA)</div>
+                </div>
+            `;
+        } else if (catName === "Tacos de guisado") {
+            extraHeaderHtml = `
+                <div class="guisado-note-banner">
+                    🍚 TODOS LOS TACOS DE GUISADO INCLUYEN ARROZ O PAPA CON CHORIZO
+                </div>
+            `;
+        }
+
+        return `
+            <div class="section-title-bar">
+                <div class="section-emblem">${icon}</div>
+                <h2>${escHtml(catName)}</h2>
+                <div class="ring-rope-line"></div>
+            </div>
+            ${extraHeaderHtml}
+            <div class="products-grid">
+                ${items.map(item => {
+                    const sid = escJs(item.id);
+                    const soldOut = Boolean(item.agotado);
+                    const customizable = isProductCustomizable(item);
+                    const imgSrc = item.imagen || IMAGENES_SITIO.logo;
+                    return `
+                        <article class="product-card ${item.destacado ? "featured" : ""} ${soldOut ? "sold-out" : ""}">
+                            <div class="prod-img-box">
+                                ${item.destacado ? `<span class="tag-featured">⭐ Destacado</span>` : ""}
+                                ${soldOut ? `<span class="tag-soldout">AGOTADO</span>` : ""}
+                                <img src="${escHtml(imgSrc)}" alt="${escHtml(item.nombre)}" loading="lazy" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;">
+                            </div>
+                            <div class="prod-body">
+                                <div class="prod-header">
+                                    <h3 class="prod-title">${escHtml(item.nombre)}</h3>
+                                    <span class="prod-price">$${Number(item.precio || 0)}</span>
+                                </div>
+                                ${item.descripcion ? `<p class="prod-desc">${escHtml(item.descripcion)}</p>` : ""}
+                                ${Array.isArray(item.ingredientes) && item.ingredientes.length > 0 ? `
+                                    <div class="prod-ings">
+                                        ${item.ingredientes.map(ing => `<span class="ing-chip">${escHtml(ing)}</span>`).join("")}
+                                    </div>
+                                ` : `<div style="flex:1;"></div>`}
+                                ${soldOut ? `
+                                    <button type="button" class="btn-card-action" disabled>Agotado</button>
+                                ` : customizable ? `
+                                    <button type="button" class="btn-card-action custom" onclick="openCustomizeModal('${sid}')">🥊 Personalizar y agregar</button>
+                                ` : `
+                                    <button type="button" class="btn-card-action quick" onclick="quickAddProduct('${sid}')">+ Agregar al carrito</button>
+                                `}
+                            </div>
+                        </article>
+                    `;
+                }).join("")}
+            </div>
+        `;
+    }).join("");
+}
+
+// Buscador Global Persistente + Comando Administrativo
+const searchInputEl = document.getElementById("globalSearchInput");
+const searchDropdownEl = document.getElementById("globalSearchDropdown");
+const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+
+searchInputEl.addEventListener("input", () => {
+    const val = searchInputEl.value;
+    clearSearchBtnEl.classList.toggle("visible", val.length > 0);
+    if (val.trim().toLowerCase() === ADMIN_COMMAND) {
+        searchDropdownEl.classList.remove("open");
+        return;
+    }
+    renderGlobalSearchDropdown(val);
+});
+
+searchInputEl.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter") {
+        const raw = searchInputEl.value.trim();
+        if (raw.toLowerCase() === ADMIN_COMMAND) {
+            e.preventDefault();
+            clearGlobalSearch();
+            await triggerAnonymousAdminAccess();
+        }
+    }
+});
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest("#globalSearchContainer")) {
+        searchDropdownEl.classList.remove("open");
+    }
+});
+
+window.clearGlobalSearch = function () {
+    searchInputEl.value = "";
+    clearSearchBtnEl.classList.remove("visible");
+    searchDropdownEl.classList.remove("open");
+    searchDropdownEl.innerHTML = "";
+};
+
+function renderGlobalSearchDropdown(queryText) {
+    const q = queryText.trim().toLowerCase();
+    if (!q) {
+        searchDropdownEl.classList.remove("open");
+        return;
+    }
+
+    const activeCatNames = getAllCategoriesOrdered().filter(c => c.activa !== false).map(c => c.nombre);
+    const matches = products.filter(p => {
+        if (p.activo === false || !activeCatNames.includes(p.categoria)) return false;
+        const inName = String(p.nombre || "").toLowerCase().includes(q);
+        const inCat = String(p.categoria || "").toLowerCase().includes(q);
+        const inDesc = String(p.descripcion || "").toLowerCase().includes(q);
+        const inIngs = (p.ingredientes || []).some(i => String(i).toLowerCase().includes(q));
+        const inEx = (p.opcionesExclusivas?.opciones || []).some(o => String(o).toLowerCase().includes(q));
+        const inMx = (p.opcionesMultiples?.opciones || []).some(o => String(o).toLowerCase().includes(q));
+        return inName || inCat || inDesc || inIngs || inEx || inMx;
+    });
+
+    if (!matches.length) {
+        searchDropdownEl.innerHTML = `
+            <div style="padding:18px; text-align:center;">
+                <div style="font-weight:800; margin-bottom:6px;">😕 No encontramos "${escHtml(queryText)}"</div>
+                <button type="button" class="btn-adm yellow" onclick="clearGlobalSearch()">Limpiar búsqueda</button>
+            </div>
+        `;
+        searchDropdownEl.classList.add("open");
+        return;
+    }
+
+    searchDropdownEl.innerHTML = matches.map(item => {
+        const sid = escJs(item.id);
+        const img = item.imagen || IMAGENES_SITIO.logo;
+        return `
+            <div class="search-result-item" onclick="selectSearchProduct('${sid}')">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="${escHtml(img)}" alt="" class="search-res-thumb" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;">
+                    <div>
+                        <div style="font-weight:800; font-size:0.9rem;">${escHtml(item.nombre)}</div>
+                        <div style="font-size:0.76rem; color:var(--text-muted);">${escHtml(item.categoria)} • ${item.agotado ? "🔴 Agotado" : "🟢 Disponible"}</div>
+                    </div>
+                </div>
+                <div style="font-family:'Anton',sans-serif; font-size:1.05rem; background:var(--brand-yellow); padding:3px 9px; border-radius:8px; border:2px solid #111;">
+                    $${Number(item.precio || 0)}
+                </div>
+            </div>
+        `;
+    }).join("");
+    searchDropdownEl.classList.add("open");
+}
+
+window.selectSearchProduct = function (prodId) {
+    const prod = products.find(p => p.id === prodId);
+    searchDropdownEl.classList.remove("open");
+    if (!prod || prod.agotado) return;
+    if (isProductCustomizable(prod)) openCustomizeModal(prodId);
+    else quickAddProduct(prodId);
+};
+
+// Personalización de Productos
+window.openCustomizeModal = function (prodId) {
+    const prod = products.find(p => p.id === prodId);
+    if (!prod || prod.agotado) return;
+
+    currentCustomItem = prod;
+    selectedExclusiveOption = prod.opcionesExclusivas?.opciones?.[0] || "";
+    selectedPrepStyle = isEdibleFood(prod) ? "Con todo" : "";
+    selectedMultiSet = new Set();
+    removedIngredientsSet = new Set();
+    modalQuantity = 1;
+
+    document.getElementById("custProdTitle").textContent = prod.nombre;
+    document.getElementById("custProdDesc").textContent = prod.descripcion || "";
+    document.getElementById("custSpecialNote").value = "";
+    document.getElementById("custQtyValue").textContent = "1";
+
+    renderCustomOptionsUI();
+    updateCustomSubtotal();
+    document.getElementById("customModal").classList.add("open");
+};
+
+function renderCustomOptionsUI() {
+    let html = "";
+    if (isEdibleFood(currentCustomItem)) {
+        html += `
+            <div class="field-group">
+                <label class="field-label">🔥 Preparación *</label>
+                <div class="choices-wrap">
+                    ${["Con todo", "Natural"].map(st => `
+                        <button type="button" class="choice-pill ${st === selectedPrepStyle ? "active" : ""}" onclick="setPrepStyle('${st}')">
+                            ${st === "Con todo" ? "🔥 Con todo" : "✨ Natural"}
+                        </button>
+                    `).join("")}
+                </div>
+            </div>
+        `;
+    }
+    if (currentCustomItem.opcionesExclusivas?.opciones?.length) {
+        const ex = currentCustomItem.opcionesExclusivas;
+        html += `
+            <div class="field-group">
+                <label class="field-label">${escHtml(ex.titulo || "Elige una opción")} *</label>
+                <div class="choices-wrap">
+                    ${ex.opciones.map(op => `
+                        <button type="button" class="choice-pill ${op === selectedExclusiveOption ? "active" : ""}" onclick="setExclusiveChoice('${escJs(op)}')">
+                            ${escHtml(op)}
+                        </button>
+                    `).join("")}
+                </div>
+            </div>
+        `;
+    }
+    if (currentCustomItem.opcionesMultiples?.opciones?.length) {
+        const mx = currentCustomItem.opcionesMultiples;
+        html += `
+            <div class="field-group">
+                <label class="field-label">${escHtml(mx.titulo || "Opciones")} <span class="field-hint">(sin costo adicional)</span></label>
+                <div class="choices-wrap">
+                    ${mx.opciones.map(op => {
+                        const active = selectedMultiSet.has(op);
+                        return `
+                            <button type="button" class="choice-pill ${active ? "active" : ""}" onclick="toggleMultiChoice('${escJs(op)}')">
+                                ${active ? "✓ " : "+ "}${escHtml(op)}
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+        `;
+    }
+    if (Array.isArray(currentCustomItem.ingredientes) && currentCustomItem.ingredientes.length > 0) {
+        html += `
+            <div class="field-group">
+                <label class="field-label">Ingredientes <span class="field-hint">(toca para quitar)</span></label>
+                <div class="choices-wrap">
+                    ${currentCustomItem.ingredientes.map(ing => {
+                        const rem = removedIngredientsSet.has(ing);
+                        return `
+                            <button type="button" class="ing-toggle-btn ${rem ? "removed" : ""}" onclick="toggleIngChoice('${escJs(ing)}')">
+                                ${rem ? "✕ Sin " + escHtml(ing) : "✓ " + escHtml(ing)}
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+        `;
+    }
+    document.getElementById("custOptionsContainer").innerHTML = html;
+}
+
+window.setExclusiveChoice = function (op) {
+    selectedExclusiveOption = op;
+    renderCustomOptionsUI();
+};
+
+window.setPrepStyle = function (style) {
+    selectedPrepStyle = style;
+    renderCustomOptionsUI();
+};
+
+window.toggleMultiChoice = function (op) {
+    if (selectedMultiSet.has(op)) selectedMultiSet.delete(op);
+    else selectedMultiSet.add(op);
+    renderCustomOptionsUI();
+};
+
+window.toggleIngChoice = function (ing) {
+    if (removedIngredientsSet.has(ing)) removedIngredientsSet.delete(ing);
+    else removedIngredientsSet.add(ing);
+    renderCustomOptionsUI();
+};
+
+window.adjustModalQty = function (delta) {
+    modalQuantity = Math.max(1, modalQuantity + delta);
+    document.getElementById("custQtyValue").textContent = String(modalQuantity);
+    updateCustomSubtotal();
+};
+
+function updateCustomSubtotal() {
+    const unit = Number(currentCustomItem?.precio || 0);
+    document.getElementById("custPriceTotal").textContent = `$${unit * modalQuantity}`;
+}
+
+window.addCustomizedToCart = function () {
+    if (!currentCustomItem) return;
+    pushCartEntry({
+        id: currentCustomItem.id,
+        nombre: currentCustomItem.nombre,
+        imagen: currentCustomItem.imagen || IMAGENES_SITIO.logo,
+        preparacion: isEdibleFood(currentCustomItem) ? selectedPrepStyle : "",
+        opcionUnica: selectedExclusiveOption,
+        opcionesMultiples: Array.from(selectedMultiSet),
+        sinIngredientes: Array.from(removedIngredientsSet),
+        nota: document.getElementById("custSpecialNote").value.trim(),
+        precio: Number(currentCustomItem.precio || 0),
+        qty: modalQuantity
+    });
+    closeModal("customModal");
+    toast(`✅ "${currentCustomItem.nombre}" agregado al carrito`);
+};
+
+window.quickAddProduct = function (prodId) {
+    const prod = products.find(p => p.id === prodId);
+    if (!prod || prod.agotado) return;
+    pushCartEntry({
+        id: prod.id,
+        nombre: prod.nombre,
+        imagen: prod.imagen || IMAGENES_SITIO.logo,
+        preparacion: isEdibleFood(prod) ? "Con todo" : "",
+        opcionUnica: prod.opcionesExclusivas?.opciones?.[0] || "",
+        opcionesMultiples: [],
+        sinIngredientes: [],
+        nota: "",
+        precio: Number(prod.precio || 0),
+        qty: 1
+    });
+    toast(`✅ "${prod.nombre}" agregado al carrito`);
+};
+
+function pushCartEntry(item) {
+    const key = JSON.stringify({
+        id: item.id,
+        p: item.preparacion || "",
+        u: item.opcionUnica,
+        m: [...item.opcionesMultiples].sort(),
+        s: [...item.sinIngredientes].sort(),
+        n: item.nota
+    });
+    const existing = cart.find(c => c.key === key);
+    if (existing) existing.qty += item.qty;
+    else cart.push({ ...item, key });
+    writeLocalStorage("est2_cart", cart);
+    refreshCartBadges();
+}
+
+window.updateCartItemQty = function (idx, delta) {
+    if (!cart[idx]) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    writeLocalStorage("est2_cart", cart);
+    refreshCartBadges();
+    renderCartItemsList();
+};
+
+function refreshCartBadges() {
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    const partialSum = cart.reduce((s, i) => s + i.precio * i.qty, 0);
+    document.getElementById("topbarCartCount").textContent = String(totalQty);
+    const floatBtn = document.getElementById("floatingCartBtn");
+    if (totalQty > 0) {
+        floatBtn.classList.remove("hidden");
+        document.getElementById("floatCartCount").textContent = String(totalQty);
+        document.getElementById("floatCartTotal").textContent = `$${partialSum}`;
+    } else {
+        floatBtn.classList.add("hidden");
+    }
+}
+
+// Checkout y Modalidades
+window.openCartModal = function () {
+    populateCheckoutControls();
+    renderCartItemsList();
+    document.getElementById("cartModal").classList.add("open");
+};
+
+function populateCheckoutControls() {
+    const draft = readLocalStorage(DRAFT_KEY, {});
+    const modeSel = document.getElementById("chkMode");
+    const modes = [];
+    if (config.servicios.domicilio) modes.push("Servicio a domicilio");
+    if (config.servicios.comerEnLocal) modes.push("Comer en el establecimiento");
+    if (config.servicios.recoger) modes.push("Pasar a recoger");
+    if (!modes.length) modes.push("Pasar a recoger");
+
+    modeSel.innerHTML = modes.map(m => `<option value="${escHtml(m)}">${escHtml(m)}</option>`).join("");
+    if (draft.mode && modes.includes(draft.mode)) modeSel.value = draft.mode;
+
+    const paySel = document.getElementById("chkPayment");
+    const pays = [];
+    if (config.pagos.efectivo) pays.push("Efectivo");
+    if (config.pagos.transferencia) pays.push("Transferencia");
+    if (config.pagos.tarjeta) pays.push("Tarjeta");
+    if (!pays.length) pays.push("Efectivo");
+
+    paySel.innerHTML = pays.map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join("");
+    if (draft.payment && pays.includes(draft.payment)) paySel.value = draft.payment;
+
+    if (draft.name) document.getElementById("chkName").value = draft.name;
+    if (draft.address) document.getElementById("chkAddress").value = draft.address;
+    if (draft.references) document.getElementById("chkReferences").value = draft.references;
+    if (draft.table) document.getElementById("chkTable").value = draft.table;
+    if (draft.cashWith) document.getElementById("chkCashWith").value = draft.cashWith;
+    if (draft.notes) document.getElementById("chkNotes").value = draft.notes;
+
+    selectedTipPercent = [0, 5, 10, 15].includes(Number(draft.tip)) ? Number(draft.tip) : 0;
+    document.querySelectorAll("#tipButtonsGrid .tip-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.tip) === selectedTipPercent);
+    });
+
+    handleModeChange();
+    handlePaymentChange();
+}
+
+window.chooseTip = function (pct) {
+    selectedTipPercent = Number(pct) || 0;
+    document.querySelectorAll("#tipButtonsGrid .tip-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.tip) === selectedTipPercent);
+    });
+    persistCheckoutState();
+    renderFinalReview();
+};
+
+window.handleModeChange = function () {
+    const mode = document.getElementById("chkMode")?.value || "";
+    document.getElementById("domicilioFields").style.display = mode === "Servicio a domicilio" ? "block" : "none";
+    document.getElementById("mesaFields").style.display = mode === "Comer en el establecimiento" ? "block" : "none";
+    renderFinalReview();
+};
+
+window.handlePaymentChange = function () {
+    const pay = document.getElementById("chkPayment")?.value || "";
+    document.getElementById("cashExtraBox").style.display = pay === "Efectivo" ? "block" : "none";
+    document.getElementById("cardExtraBox").style.display = pay === "Tarjeta" ? "block" : "none";
+    document.getElementById("cardAvailabilityText").textContent = config.pagos.infoTarjeta || "Consulta disponibilidad de terminal.";
+
+    const bankBox = document.getElementById("transferBankBox");
+    const b = config.pagos.datosBancarios || {};
+    if (pay === "Transferencia" && (b.titular || b.banco || b.clabe || b.extra)) {
+        bankBox.classList.add("visible");
+        document.getElementById("transferBankText").innerHTML = `
+            ${b.titular ? `<div><strong>Titular:</strong> ${escHtml(b.titular)}</div>` : ""}
+            ${b.banco ? `<div><strong>Banco:</strong> ${escHtml(b.banco)}</div>` : ""}
+            ${b.clabe ? `<div><strong>CLABE / Cuenta:</strong> ${escHtml(b.clabe)}</div>` : ""}
+            ${b.extra ? `<div>${escHtml(b.extra)}</div>` : ""}
+        `;
+    } else {
+        bankBox.classList.remove("visible");
+    }
+};
+
+window.copyTransferDetails = function () {
+    const b = config.pagos.datosBancarios || {};
+    const txt = [
+        b.titular ? `Titular: ${b.titular}` : "",
+        b.banco ? `Banco: ${b.banco}` : "",
+        b.clabe ? `CLABE/Cuenta: ${b.clabe}` : ""
+    ].filter(Boolean).join(" | ");
+    if (!txt) return;
+    navigator.clipboard?.writeText(txt).catch(() => {});
+    toast("📋 Datos bancarios copiados");
+};
+
+function renderCartItemsList() {
+    const listWrap = document.getElementById("cartItemsContainer");
+    const checkoutWrap = document.getElementById("simpleCheckoutWrap");
+    if (!cart.length) {
+        listWrap.innerHTML = `<p style="text-align:center; padding:24px; color:var(--text-muted); font-weight:700;">Tu carrito está vacío. Elige tus tacos o tortas favoritas del menú.</p>`;
+        checkoutWrap.style.display = "none";
+        return;
+    }
+    checkoutWrap.style.display = "block";
+    listWrap.innerHTML = cart.map((item, idx) => `
+        <div class="cart-row">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+                <img src="${escHtml(item.imagen || IMAGENES_SITIO.logo)}" alt="" style="width:52px; height:52px; border-radius:10px; object-fit:cover; border:2px solid #111; flex-shrink:0;" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;">
+                <div>
+                    <div style="font-weight:800; font-size:0.95rem;">${escHtml(item.nombre)} — $${item.precio * item.qty}</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">$${item.precio} c/u ${item.preparacion ? `• <strong>${escHtml(item.preparacion)}</strong>` : ""} ${item.opcionUnica ? `• ${escHtml(item.opcionUnica)}` : ""}</div>
+                    ${item.opcionesMultiples.length ? `<div style="font-size:0.78rem; color:#15803D; font-weight:700;">+ ${escHtml(item.opcionesMultiples.join(", "))}</div>` : ""}
+                    ${item.sinIngredientes.length ? `<div style="font-size:0.78rem; color:#DC2626; font-weight:700;">Sin: ${escHtml(item.sinIngredientes.join(", "))}</div>` : ""}
+                    ${item.nota ? `<div style="font-size:0.78rem; color:#4B5563;">Nota: <em>"${escHtml(item.nota)}"</em></div>` : ""}
+                </div>
+            </div>
+            <div class="stepper" style="padding:4px 8px; gap:8px;">
+                <button type="button" onclick="updateCartItemQty(${idx}, -1)">-</button>
+                <strong>${item.qty}</strong>
+                <button type="button" onclick="updateCartItemQty(${idx}, 1)">+</button>
+            </div>
+        </div>
+    `).join("");
+    renderFinalReview();
+}
+
+function calculateCheckoutBreakdown() {
+    const subtotal = cart.reduce((s, i) => s + i.precio * i.qty, 0);
+    const mode = document.getElementById("chkMode")?.value || "";
+    const shipping = mode === "Servicio a domicilio" ? Math.max(0, Number(config.servicios.costoEnvio || 0)) : 0;
+    const tip = mode === "Servicio a domicilio" && selectedTipPercent > 0 ? Math.round((subtotal * selectedTipPercent) / 100) : 0;
+    return { subtotal, shipping, tip, total: subtotal + shipping + tip };
+}
+
+function renderFinalReview() {
+    const { subtotal, shipping, tip, total } = calculateCheckoutBreakdown();
+    document.getElementById("finalOrderReview").innerHTML = `
+        <div class="sum-row"><span>Subtotal:</span><strong>$${subtotal}</strong></div>
+        ${shipping > 0 ? `<div class="sum-row"><span>Envío:</span><strong>$${shipping}</strong></div>` : ""}
+        ${tip > 0 ? `<div class="sum-row"><span>Propina (${selectedTipPercent}%):</span><strong>$${tip}</strong></div>` : ""}
+        <div class="sum-row grand"><span>TOTAL:</span><span>$${total}</span></div>
+    `;
+}
+
+window.submitOrderAndOpenWhatsApp = async function () {
+    if (isSubmittingOrder || !cart.length) return;
+    if (!checkStoreIsOpen() && config.bloquearSiCerrado) {
+        toast("🔴 El restaurante se encuentra cerrado en este momento.");
+        return;
+    }
+
+    const cliente = document.getElementById("chkName").value.trim();
+    const modalidad = document.getElementById("chkMode").value;
+    const direccion = document.getElementById("chkAddress").value.trim();
+    const referencias = document.getElementById("chkReferences").value.trim();
+    const mesa = document.getElementById("chkTable").value.trim();
+    const metodoPago = document.getElementById("chkPayment").value;
+    const pagoCon = document.getElementById("chkCashWith").value.trim();
+    const notas = document.getElementById("chkNotes").value.trim();
+
+    if (!cliente) { toast("⚠️ Escribe tu nombre."); return; }
+    if (modalidad === "Servicio a domicilio" && !direccion) { toast("⚠️ Escribe tu dirección de entrega."); return; }
+    if (modalidad === "Comer en el establecimiento" && !mesa) { toast("⚠️ Indica tu número de mesa."); return; }
+
+    isSubmittingOrder = true;
+    const btn = document.getElementById("btnSubmitWhatsApp");
+    btn.disabled = true;
+
+    const { subtotal, shipping, tip, total } = calculateCheckoutBreakdown();
+    const now = new Date();
+    const numeroPedido = "EST-" + String(now.getTime()).slice(-6);
+
+    const orderDoc = {
+        numeroPedido,
+        fechaISO: now.toISOString(),
+        fechaTexto: now.toLocaleString("es-MX", { timeZone: "America/Merida" }),
+        timestamp: now.getTime(),
+        cliente,
+        modalidad,
+        direccion: modalidad === "Servicio a domicilio" ? direccion : "",
+        referencias: modalidad === "Servicio a domicilio" ? referencias : "",
+        mesa: modalidad === "Comer en el establecimiento" ? mesa : "",
+        metodoPago,
+        pagoCon: metodoPago === "Efectivo" ? pagoCon : "",
+        notas,
+        items: cart.map(i => ({
+            nombre: i.nombre,
+            cantidad: i.qty,
+            precioUnitario: i.precio,
+            preparacion: i.preparacion || "",
+            opcionUnica: i.opcionUnica,
+            opcionesMultiples: i.opcionesMultiples,
+            sinIngredientes: i.sinIngredientes,
+            nota: i.nota
+        })),
+        subtotal,
+        costoEnvio: shipping,
+        propina: tip,
+        propinaPorcentaje: modalidad === "Servicio a domicilio" ? selectedTipPercent : 0,
+        total,
+        estado: "Pendiente"
+    };
+
+    if (firebaseReady && db) {
+        try {
+            await setDoc(doc(db, "pedidos", numeroPedido), orderDoc);
+        } catch (err) {
+            console.error("Error guardando en Firestore:", err);
+            toast("⚠️ No se pudo respaldar el pedido en la nube. Verifica tu conexión.");
+            isSubmittingOrder = false;
+            btn.disabled = false;
+            return;
+        }
+    } else {
+        orders.unshift(orderDoc);
+        writeLocalStorage("est2_orders", orders);
+    }
+
+    let msg = `*${config.restaurante}* — _${config.eslogan}_\n`;
+    msg += `*Pedido #${numeroPedido}*\n`;
+    msg += `Fecha y hora: ${orderDoc.fechaTexto}\n`;
+    msg += `Cliente: ${cliente}\n`;
+    msg += `Modalidad: ${modalidad}\n`;
+    if (modalidad === "Servicio a domicilio") {
+        msg += `Dirección: ${direccion}\n`;
+        if (referencias) msg += `Referencias: ${referencias}\n`;
+    }
+    if (modalidad === "Comer en el establecimiento") msg += `Mesa: ${mesa}\n`;
+    msg += `\n*Productos:*\n`;
+    cart.forEach(i => {
+        const extrasLabel = [i.preparacion, i.opcionUnica].filter(Boolean).join(" • ");
+        msg += `• ${i.qty}x ${i.nombre}${extrasLabel ? ` (${extrasLabel})` : ""} — $${i.precio * i.qty}\n`;
+        if (i.opcionesMultiples.length) msg += `   + Con: ${i.opcionesMultiples.join(", ")}\n`;
+        if (i.sinIngredientes.length) msg += `   - Sin: ${i.sinIngredientes.join(", ")}\n`;
+        if (i.nota) msg += `   Nota: ${i.nota}\n`;
+    });
+    msg += `\nSubtotal: $${subtotal}\n`;
+    if (shipping > 0) msg += `Costo de envío: $${shipping}\n`;
+    if (tip > 0) msg += `Propina (${selectedTipPercent}%): $${tip}\n`;
+    msg += `*Total final: $${total}*\n`;
+    msg += `Método de pago: ${metodoPago}${pagoCon ? ` (Paga con: ${pagoCon})` : ""}\n`;
+    if (notas) msg += `Notas especiales: ${notas}\n`;
+
+    const phone = String(config.whatsapp || "529845093965").replace(/\D/g, "");
+    const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+    cart = [];
+    writeLocalStorage("est2_cart", cart);
+    refreshCartBadges();
+    closeModal("cartModal");
+    isSubmittingOrder = false;
+    btn.disabled = false;
+
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+    toast(`📲 Se abrió WhatsApp con tu pedido #${numeroPedido}. Envía el mensaje para completar el envío.`);
+};
+
+// Acceso Administrativo Anónimo mediante Comando Secreto
+async function triggerAnonymousAdminAccess() {
+    if (firebaseReady && auth) {
+        try {
+            if (!auth.currentUser) {
+                const cred = await signInAnonymously(auth);
+                currentAuthUser = cred.user;
+            }
+            adminPanelUnlocked = true;
+            sessionStorage.setItem("est_adm_unlocked", "1");
+            openAdminOverlay();
+            toast("✅ Acceso administrativo concedido");
+        } catch (err) {
+            console.error("Error en autenticación anónima:", err);
+            toast("❌ Activa 'Anónimo' en Firebase Authentication para entrar al panel.");
+        }
+        return;
+    }
+
+    adminPanelUnlocked = true;
+    sessionStorage.setItem("est_adm_unlocked", "1");
+    openAdminOverlay();
+    toast("✅ Panel administrativo abierto (modo local)");
+}
+
+window.logoutAdminUser = async function () {
+    adminPanelUnlocked = false;
+    sessionStorage.removeItem("est_adm_unlocked");
+    if (firebaseReady && auth) await signOut(auth).catch(() => {});
+    hideAdminPanel();
+    toast("🔒 Sesión administrativa cerrada");
+};
+
+function openAdminOverlay() {
+    if (!adminPanelUnlocked) return;
+    document.getElementById("admUserEmail").textContent = currentAuthUser
+        ? `● Admin (${currentAuthUser.uid.slice(0, 6)}...)`
+        : "● Modo Local";
+    document.getElementById("adminOverlay").classList.add("open");
+    document.body.classList.add("admin-open");
+    loadAdminSettingsForms();
+    renderAdmDashboard();
+    renderAdmOrders();
+    renderAdmHistory();
+    renderAdmProducts();
+    renderAdmCategories();
+    renderAdmPromos();
+}
+
+window.hideAdminPanel = function () {
+    document.getElementById("adminOverlay").classList.remove("open");
+    document.body.classList.remove("admin-open");
+};
+
+window.openAdminTab = function (tabId, btn) {
+    document.querySelectorAll(".adm-section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".adm-nav-item").forEach(b => b.classList.remove("active"));
+    document.getElementById(`adm-tab-${tabId}`)?.classList.add("active");
+    btn?.classList.add("active");
+    document.getElementById("admCurrentTitle").textContent = btn?.textContent.trim().toUpperCase() || tabId.toUpperCase();
+    if (tabId === "dashboard") renderAdmDashboard();
+};
+
+// A. Dashboard
+function renderAdmDashboard() {
+    const now = new Date();
+    const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startYesterday = startToday - 86400000;
+    const startWeek = startToday - 6 * 86400000;
+    const startMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+    const valid = orders.filter(o => o.estado !== "Cancelado");
+    const todaySum = valid.filter(o => Number(o.timestamp) >= startToday).reduce((s, o) => s + Number(o.total || 0), 0);
+    const yestSum = valid.filter(o => Number(o.timestamp) >= startYesterday && Number(o.timestamp) < startToday).reduce((s, o) => s + Number(o.total || 0), 0);
+    const weekSum = valid.filter(o => Number(o.timestamp) >= startWeek).reduce((s, o) => s + Number(o.total || 0), 0);
+    const monthSum = valid.filter(o => Number(o.timestamp) >= startMonth).reduce((s, o) => s + Number(o.total || 0), 0);
+    const ticketAvg = valid.length ? Math.round(valid.reduce((s, o) => s + Number(o.total || 0), 0) / valid.length) : 0;
+
+    const inProgress = orders.filter(o => ["Pendiente", "Confirmado", "En preparación", "Listo para entregar"].includes(o.estado)).length;
+    const done = orders.filter(o => o.estado === "Completado").length;
+
+    document.getElementById("kpiDay").textContent = `$${todaySum}`;
+    document.getElementById("kpiYesterday").textContent = `Ayer: $${yestSum}`;
+    document.getElementById("kpiWeek").textContent = `$${weekSum}`;
+    document.getElementById("kpiMonth").textContent = `$${monthSum}`;
+    document.getElementById("kpiTicket").textContent = `$${ticketAvg}`;
+    document.getElementById("kpiValidOrders").textContent = `${valid.length} pedidos válidos (excl. cancelados)`;
+    document.getElementById("kpiTotal").textContent = String(orders.length);
+    document.getElementById("kpiInProgress").textContent = String(inProgress);
+    document.getElementById("kpiDone").textContent = String(done);
+    document.getElementById("admPendingCount").textContent = String(inProgress);
+
+    const counts = {};
+    valid.forEach(o => (o.items || []).forEach(it => {
+        counts[it.nombre] = (counts[it.nombre] || 0) + Number(it.cantidad || 1);
+    }));
+    const topList = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    document.getElementById("admTopProducts").innerHTML = !topList.length
+        ? `<p style="color:#6B7280; font-size:0.85rem;">Aún no hay ventas registradas.</p>`
+        : topList.map(([name, qty], idx) => `
+            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F3F4F6; font-size:0.86rem;">
+                <span><strong>#${idx + 1}</strong> ${escHtml(name)}</span>
+                <strong>${qty} vendidos</strong>
+            </div>
+        `).join("");
+
+    const ctx = document.getElementById("admSalesChart");
+    if (ctx && typeof Chart !== "undefined") {
+        const labels = [];
+        const dataVals = [];
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+            const s = d.getTime();
+            const e = s + 86400000;
+            labels.push(d.toLocaleDateString("es-MX", { weekday: "short", day: "numeric" }));
+            dataVals.push(valid.filter(o => Number(o.timestamp) >= s && Number(o.timestamp) < e).reduce((acc, o) => acc + Number(o.total || 0), 0));
+        }
+        if (salesChartInstance) salesChartInstance.destroy();
+        salesChartInstance = new Chart(ctx, {
+            type: "bar",
+            data: { labels, datasets: [{ label: "Ingresos ($ MXN)", data: dataVals, backgroundColor: "#FF4525", borderRadius: 8 }] },
+            options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+    }
+}
+
+// B. Pedidos
+window.renderAdmOrders = function () {
+    const stFlt = document.getElementById("fltOrdStatus").value;
+    const dtFlt = document.getElementById("fltOrdDate").value;
+    const list = orders.filter(o => {
+        if (stFlt !== "Todos" && o.estado !== stFlt) return false;
+        if (dtFlt && !String(o.fechaISO || "").startsWith(dtFlt)) return false;
+        return true;
+    });
+    const wrap = document.getElementById("admOrdersList");
+    if (!list.length) {
+        wrap.innerHTML = `<p style="color:#6B7280;">No hay pedidos con ese filtro.</p>`;
+        return;
+    }
+    const states = ["Pendiente", "Confirmado", "En preparación", "Listo para entregar", "Completado", "Cancelado"];
+    wrap.innerHTML = list.map(o => `
+        <div class="kpi-card" style="border-left:5px solid var(--brand-red);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong>#${escHtml(o.numeroPedido)}</strong>
+                <span style="font-weight:800; font-size:0.8rem;">${escHtml(o.estado)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:#6B7280; margin-bottom:8px;">
+                ${escHtml(o.fechaTexto)} &bull; <strong>${escHtml(o.cliente)}</strong>
+            </div>
+            <div style="background:#F9FAFB; padding:8px; border-radius:10px; font-size:0.82rem; margin-bottom:8px;">
+                ${(o.items || []).map(it => {
+                    const tag = [it.preparacion, it.opcionUnica].filter(Boolean).join(" • ");
+                    return `
+                        <div>
+                            <strong>${it.cantidad}x ${escHtml(it.nombre)}</strong>${tag ? ` (${escHtml(tag)})` : ""}
+                            ${it.opcionesMultiples?.length ? `<br><small>+ ${escHtml(it.opcionesMultiples.join(", "))}</small>` : ""}
+                            ${it.sinIngredientes?.length ? `<br><small style="color:#DC2626;">Sin: ${escHtml(it.sinIngredientes.join(", "))}</small>` : ""}
+                            ${it.nota ? `<br><small>Nota: ${escHtml(it.nota)}</small>` : ""}
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+            <div style="font-size:0.82rem; margin-bottom:8px;">
+                <div><strong>Modalidad:</strong> ${escHtml(o.modalidad)} ${o.mesa ? `(Mesa ${escHtml(o.mesa)})` : ""}</div>
+                ${o.direccion ? `<div><strong>Dirección:</strong> ${escHtml(o.direccion)} ${o.referencias ? `(${escHtml(o.referencias)})` : ""}</div>` : ""}
+                <div><strong>Pago:</strong> ${escHtml(o.metodoPago)} ${o.pagoCon ? `(Con: ${escHtml(o.pagoCon)})` : ""}</div>
+                <div style="font-weight:800; margin-top:4px;">Total: $${Number(o.total || 0)}</div>
+            </div>
+            <select class="field-input" style="padding:7px;" onchange="updateOrderState('${escJs(o.numeroPedido)}', this.value)">
+                ${states.map(s => `<option value="${s}" ${o.estado === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+        </div>
+    `).join("");
+};
+
+window.updateOrderState = async function (orderId, newState) {
+    const found = orders.find(o => o.numeroPedido === orderId);
+    if (found) found.estado = newState;
+    writeLocalStorage("est2_orders", orders);
+    if (firebaseReady && db) await updateDoc(doc(db, "pedidos", orderId), { estado: newState }).catch(err => console.error(err));
+    renderAdmDashboard();
+    renderAdmOrders();
+    renderAdmHistory();
+    toast(`✅ Pedido #${orderId} actualizado a ${newState}`);
+};
+
+// C. Historial
+window.renderAdmHistory = function () {
+    const cQ = document.getElementById("hstClient").value.toLowerCase().trim();
+    const oQ = document.getElementById("hstOrderNum").value.toLowerCase().trim();
+    const dQ = document.getElementById("hstDate").value;
+    const pQ = document.getElementById("hstPeriod").value;
+    const mQ = document.getElementById("hstMode").value;
+    const payQ = document.getElementById("hstPay").value;
+
+    const now = new Date();
+    const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startWeek = startToday - 6 * 86400000;
+    const startMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+    const list = orders.filter(o => {
+        const ts = Number(o.timestamp || 0);
+        if (pQ === "day" && ts < startToday) return false;
+        if (pQ === "week" && ts < startWeek) return false;
+        if (pQ === "month" && ts < startMonth) return false;
+        if (dQ && !String(o.fechaISO || "").startsWith(dQ)) return false;
+        if (mQ !== "Todos" && o.modalidad !== mQ) return false;
+        if (payQ !== "Todos" && o.metodoPago !== payQ) return false;
+        if (cQ && !String(o.cliente || "").toLowerCase().includes(cQ)) return false;
+        if (oQ && !String(o.numeroPedido || "").toLowerCase().includes(oQ)) return false;
+        return true;
+    });
+
+    const validSum = list.filter(o => o.estado !== "Cancelado").reduce((s, o) => s + Number(o.total || 0), 0);
+    document.getElementById("hstCount").textContent = String(list.length);
+    document.getElementById("hstSum").textContent = `$${validSum}`;
+
+    document.getElementById("hstTableBody").innerHTML = list.map(o => `
+        <tr>
+            <td><strong>${escHtml(o.numeroPedido)}</strong></td>
+            <td>${escHtml(o.fechaTexto)}</td>
+            <td>${escHtml(o.cliente)}</td>
+            <td>${escHtml((o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(", "))}</td>
+            <td>${escHtml(o.modalidad)}</td>
+            <td>${escHtml(o.metodoPago)}</td>
+            <td><strong>$${Number(o.total || 0)}</strong></td>
+            <td>${escHtml(o.estado)}</td>
+        </tr>
+    `).join("");
+};
+
+window.exportOrdersCSV = function () {
+    if (!orders.length) { toast("⚠️ No hay pedidos para exportar."); return; }
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    let csv = "NumeroPedido,Fecha,Cliente,Productos,Modalidad,MetodoPago,Subtotal,Envio,Propina,Total,Estado\n";
+    orders.forEach(o => {
+        const prods = (o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(" | ");
+        csv += [
+            cell(o.numeroPedido), cell(o.fechaTexto), cell(o.cliente), cell(prods),
+            cell(o.modalidad), cell(o.metodoPago), Number(o.subtotal || 0),
+            Number(o.costoEnvio || 0), Number(o.propina || 0), Number(o.total || 0), cell(o.estado)
+        ].join(",") + "\n";
+    });
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ElSantoTaco_Historial_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+};
+
+// D. Productos + Firebase Storage
+window.uploadImageToStorage = async function (fileInput, targetInputId, folder) {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    if (!firebaseReady || !storage) {
+        toast("⚠️ Configura Firebase Storage para subir imágenes a la nube.");
+        return;
+    }
+    try {
+        toast("⏳ Subiendo imagen a Firebase Storage...");
+        const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const storageRef = ref(storage, `${folder}/${safeName}`);
+        await uploadBytes(storageRef, file);
+        const downloadUrl = await getDownloadURL(storageRef);
+        document.getElementById(targetInputId).value = downloadUrl;
+        toast("✅ Imagen subida correctamente a la nube");
+    } catch (err) {
+        console.error("Error subiendo imagen:", err);
+        toast("❌ No se pudo subir la imagen. Revisa los permisos de Storage.");
+    }
+};
+
+function renderAdmProducts() {
+    const sorted = [...products].sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
+    document.getElementById("admProductsBody").innerHTML = sorted.map(p => {
+        const sid = escJs(p.id);
+        return `
+            <tr>
+                <td>#${Number(p.orden) || 1}</td>
+                <td><img src="${escHtml(p.imagen || IMAGENES_SITIO.logo)}" alt="" style="width:42px; height:42px; border-radius:8px; object-fit:cover;" onerror="this.onerror=null; this.src=LOGO_OFICIAL_FALLBACK;"></td>
+                <td><strong>${escHtml(p.nombre)}</strong></td>
+                <td>${escHtml(p.categoria)}</td>
+                <td><strong>$${Number(p.precio || 0)}</strong></td>
+                <td>
+                    <button type="button" class="btn-adm ${p.agotado ? "red" : "green"}" onclick="toggleProductProp('${sid}', 'agotado')">${p.agotado ? "Agotado" : "Disponible"}</button>
+                    <button type="button" class="btn-adm ${p.destacado ? "yellow" : ""}" onclick="toggleProductProp('${sid}', 'destacado')">${p.destacado ? "⭐ Destacado" : "Normal"}</button>
+                    <button type="button" class="btn-adm" onclick="toggleProductProp('${sid}', 'activo')">${p.activo !== false ? "Activo" : "Oculto"}</button>
+                </td>
+                <td style="white-space:nowrap;">
+                    <button type="button" class="btn-adm yellow" onclick="openProductEditor('${sid}')">Editar</button>
+                    <button type="button" class="btn-adm red" onclick="deleteProductItem('${sid}')">Eliminar</button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+window.toggleProductProp = async function (id, prop) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    p[prop] = prop === "activo" ? (p.activo === false) : !p[prop];
+    writeLocalStorage("est4_products", products);
+    renderCatalogSection();
+    renderAdmProducts();
+    if (firebaseReady && db) await setDoc(doc(db, "productos", p.id), p).catch(err => console.error(err));
+};
+
+window.openProductEditor = function (id) {
+    const sel = document.getElementById("peCategory");
+    sel.innerHTML = getAllCategoriesOrdered().map(c => `<option value="${escHtml(c.nombre)}">${escHtml(c.nombre)}</option>`).join("");
+    if (!id) {
+        document.getElementById("peModalTitle").textContent = "Nuevo Producto";
+        document.getElementById("peId").value = "";
+        document.getElementById("peName").value = "";
+        document.getElementById("pePrice").value = "";
+        document.getElementById("peOrder").value = String(products.length + 1);
+        document.getElementById("peImage").value = "";
+        document.getElementById("peDesc").value = "";
+        document.getElementById("peIngredients").value = "";
+        document.getElementById("peSingleOpts").value = "";
+        document.getElementById("peMultiOpts").value = "";
+        document.getElementById("peCustomizable").checked = true;
+        document.getElementById("peFeatured").checked = false;
+        document.getElementById("peSoldOut").checked = false;
+        document.getElementById("peActive").checked = true;
+    } else {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("peModalTitle").textContent = "Editar Producto";
+        document.getElementById("peId").value = p.id;
+        document.getElementById("peName").value = p.nombre || "";
+        sel.value = p.categoria || "";
+        document.getElementById("pePrice").value = String(Number(p.precio || 0));
+        document.getElementById("peOrder").value = String(Number(p.orden) || 1);
+        document.getElementById("peImage").value = p.imagen || "";
+        document.getElementById("peDesc").value = p.descripcion || "";
+        document.getElementById("peIngredients").value = (p.ingredientes || []).join(", ");
+        document.getElementById("peSingleOpts").value = (p.opcionesExclusivas?.opciones || []).join(", ");
+        document.getElementById("peMultiOpts").value = (p.opcionesMultiples?.opciones || []).join(", ");
+        document.getElementById("peCustomizable").checked = p.personalizable !== false;
+        document.getElementById("peFeatured").checked = Boolean(p.destacado);
+        document.getElementById("peSoldOut").checked = Boolean(p.agotado);
+        document.getElementById("peActive").checked = p.activo !== false;
+    }
+    document.getElementById("prodEditorModal").classList.add("open");
+};
+
+window.saveProductEditor = async function () {
+    const id = document.getElementById("peId").value || ("prod-" + Date.now());
+    const nombre = document.getElementById("peName").value.trim();
+    const categoria = document.getElementById("peCategory").value;
+    const precio = Number(document.getElementById("pePrice").value);
+    if (!nombre || isNaN(precio) || precio < 0) {
+        toast("⚠️ Ingresa nombre y precio válido.");
+        return;
+    }
+    const split = str => str.split(",").map(s => s.trim()).filter(Boolean);
+    const sOpts = split(document.getElementById("peSingleOpts").value);
+    const mOpts = split(document.getElementById("peMultiOpts").value);
+
+    const prodObj = {
+        id,
+        nombre,
+        categoria,
+        precio,
+        orden: Math.max(1, Number(document.getElementById("peOrder").value) || 1),
+        imagen: document.getElementById("peImage").value.trim(),
+        descripcion: document.getElementById("peDesc").value.trim(),
+        ingredientes: split(document.getElementById("peIngredients").value),
+        opcionesExclusivas: sOpts.length ? { titulo: "Elige una opción", opciones: sOpts } : null,
+        opcionesMultiples: mOpts.length ? { titulo: "Opciones disponibles", opciones: mOpts } : null,
+        personalizable: document.getElementById("peCustomizable").checked,
+        destacado: document.getElementById("peFeatured").checked,
+        agotado: document.getElementById("peSoldOut").checked,
+        activo: document.getElementById("peActive").checked
+    };
+
+    const idx = products.findIndex(x => x.id === id);
+    if (idx >= 0) products[idx] = prodObj;
+    else products.push(prodObj);
+
+    writeLocalStorage("est4_products", products);
+    renderCatalogSection();
+    renderAdmProducts();
+    closeModal("prodEditorModal");
+    toast("✅ Producto guardado");
+    if (firebaseReady && db) await setDoc(doc(db, "productos", prodObj.id), prodObj).catch(err => console.error(err));
+};
+
+window.deleteProductItem = async function (id) {
+    products = products.filter(x => x.id !== id);
+    writeLocalStorage("est4_products", products);
+    renderCatalogSection();
+    renderAdmProducts();
+    toast("🗑️ Producto eliminado");
+    if (firebaseReady && db) await deleteDoc(doc(db, "productos", id)).catch(err => console.error(err));
+};
+
+// E. Categorías
+function renderAdmCategories() {
+    const ordered = getAllCategoriesOrdered();
+    document.getElementById("admCategoriesList").innerHTML = ordered.map((c, idx) => `
+        <div class="toggle-row" style="gap:8px; flex-wrap:wrap;">
+            <input type="text" class="field-input" style="flex:1; min-width:170px;" value="${escHtml(c.nombre)}" onchange="renameCategoryItem('${escJs(c.id)}', this.value)">
+            <label style="font-size:0.82rem; font-weight:700;"><input type="checkbox" ${c.activa !== false ? "checked" : ""} onchange="toggleCategoryActive('${escJs(c.id)}', this.checked)"> Activa</label>
+            <button type="button" class="btn-adm" onclick="shiftCategoryOrder(${idx}, -1)">↑</button>
+            <button type="button" class="btn-adm" onclick="shiftCategoryOrder(${idx}, 1)">↓</button>
+            <button type="button" class="btn-adm red" onclick="removeCategoryItem('${escJs(c.id)}')">✕</button>
+        </div>
+    `).join("");
+}
+
+window.addCategory = async function () {
+    const name = document.getElementById("newCategoryName").value.trim();
+    if (!name || categories.some(c => c.nombre.toLowerCase() === name.toLowerCase())) return;
+    const catObj = { id: "cat-" + Date.now(), nombre: name, orden: categories.length + 1, activa: true, icono: "🍽️" };
+    categories.push(catObj);
+    document.getElementById("newCategoryName").value = "";
+    writeLocalStorage("est2_categories", categories);
+    renderNavigationTabs();
+    renderAdmCategories();
+    if (firebaseReady && db) await setDoc(doc(db, "categorias", catObj.id), catObj).catch(err => console.error(err));
+};
+
+window.renameCategoryItem = async function (id, newName) {
+    const cat = categories.find(c => c.id === id);
+    const clean = String(newName || "").trim();
+    if (!cat || !clean || cat.nombre === clean) return;
+    const oldName = cat.nombre;
+    cat.nombre = clean;
+    products.forEach(p => { if (p.categoria === oldName) p.categoria = clean; });
+    writeLocalStorage("est2_categories", categories);
+    writeLocalStorage("est4_products", products);
+    renderNavigationTabs();
+    renderCatalogSection();
+    if (firebaseReady && db) await setDoc(doc(db, "categorias", cat.id), cat).catch(err => console.error(err));
+};
+
+window.toggleCategoryActive = async function (id, active) {
+    const cat = categories.find(c => c.id === id);
+    if (!cat) return;
+    cat.activa = active;
+    writeLocalStorage("est2_categories", categories);
+    renderNavigationTabs();
+    renderCatalogSection();
+    if (firebaseReady && db) await setDoc(doc(db, "categorias", cat.id), cat).catch(err => console.error(err));
+};
+
+window.shiftCategoryOrder = async function (idx, delta) {
+    const ordered = getAllCategoriesOrdered();
+    const target = idx + delta;
+    if (target < 0 || target >= ordered.length) return;
+    const temp = ordered[idx];
+    ordered[idx] = ordered[target];
+    ordered[target] = temp;
+    ordered.forEach((c, i) => { c.orden = i + 1; });
+    categories = ordered;
+    writeLocalStorage("est2_categories", categories);
+    renderNavigationTabs();
+    renderCatalogSection();
+    renderAdmCategories();
+    if (firebaseReady && db) {
+        for (const c of categories) await setDoc(doc(db, "categorias", c.id), c).catch(() => {});
+    }
+};
+
+window.removeCategoryItem = async function (id) {
+    if (categories.length <= 1) return;
+    categories = categories.filter(c => c.id !== id);
+    writeLocalStorage("est2_categories", categories);
+    renderNavigationTabs();
+    renderAdmCategories();
+    if (firebaseReady && db) await deleteDoc(doc(db, "categorias", id)).catch(err => console.error(err));
+};
+
+// F. Promociones
+function renderAdmPromos() {
+    const wrap = document.getElementById("admPromosGrid");
+    if (!promotions.length) {
+        wrap.innerHTML = `<p style="color:#6B7280;">No hay promociones registradas.</p>`;
+        return;
+    }
+    wrap.innerHTML = promotions.map(p => `
+        <div class="kpi-card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong>${escHtml(p.titulo)}</strong>
+                <span>${p.activa ? "🟢 Activa" : "⚪ Inactiva"}</span>
+            </div>
+            <p style="font-size:0.82rem; color:#4B5563; margin-bottom:8px;">${escHtml(p.descripcion || "")}</p>
+            <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-adm yellow" onclick="openPromoEditor('${escJs(p.id)}')">Editar</button>
+                <button type="button" class="btn-adm red" onclick="deletePromoItem('${escJs(p.id)}')">Eliminar</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+window.openPromoEditor = function (id) {
+    if (!id) {
+        document.getElementById("prmModalTitle").textContent = "Nueva Promoción";
+        document.getElementById("prmId").value = "";
+        document.getElementById("prmTitleInput").value = "";
+        document.getElementById("prmDescInput").value = "";
+        document.getElementById("prmDiscountInput").value = "";
+        document.getElementById("prmImageInput").value = "";
+        document.getElementById("prmStartInput").value = "";
+        document.getElementById("prmEndInput").value = "";
+        document.getElementById("prmActiveInput").checked = true;
+    } else {
+        const p = promotions.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("prmModalTitle").textContent = "Editar Promoción";
+        document.getElementById("prmId").value = p.id;
+        document.getElementById("prmTitleInput").value = p.titulo || "";
+        document.getElementById("prmDescInput").value = p.descripcion || "";
+        document.getElementById("prmDiscountInput").value = p.descuento || "";
+        document.getElementById("prmImageInput").value = p.imagen || "";
+        document.getElementById("prmStartInput").value = p.inicio || "";
+        document.getElementById("prmEndInput").value = p.fin || "";
+        document.getElementById("prmActiveInput").checked = Boolean(p.activa);
+    }
+    document.getElementById("promoEditorModal").classList.add("open");
+};
+
+window.savePromoEditor = async function () {
+    const id = document.getElementById("prmId").value || ("promo-" + Date.now());
+    const titulo = document.getElementById("prmTitleInput").value.trim();
+    if (!titulo) { toast("⚠️ Escribe el título de la promoción."); return; }
+    const obj = {
+        id,
+        titulo,
+        descripcion: document.getElementById("prmDescInput").value.trim(),
+        descuento: document.getElementById("prmDiscountInput").value.trim(),
+        imagen: document.getElementById("prmImageInput").value.trim(),
+        inicio: document.getElementById("prmStartInput").value,
+        fin: document.getElementById("prmEndInput").value,
+        activa: document.getElementById("prmActiveInput").checked
+    };
+    const idx = promotions.findIndex(x => x.id === id);
+    if (idx >= 0) promotions[idx] = obj;
+    else promotions.push(obj);
+    writeLocalStorage("est2_promotions", promotions);
+    renderPublicPromos();
+    renderAdmPromos();
+    closeModal("promoEditorModal");
+    toast("✅ Promoción guardada");
+    if (firebaseReady && db) await setDoc(doc(db, "promociones", obj.id), obj).catch(err => console.error(err));
+};
+
+window.deletePromoItem = async function (id) {
+    promotions = promotions.filter(x => x.id !== id);
+    writeLocalStorage("est2_promotions", promotions);
+    renderPublicPromos();
+    renderAdmPromos();
+    if (firebaseReady && db) await deleteDoc(doc(db, "promociones", id)).catch(err => console.error(err));
+};
+
+// G, H, I: Configuración, Horarios y Apariencia
+function loadAdminSettingsForms() {
+    document.getElementById("cfgRestName").value = config.restaurante || "";
+    document.getElementById("cfgSlogan").value = config.eslogan || "";
+    document.getElementById("cfgSubtitle").value = config.subtitulo || "";
+    document.getElementById("cfgWhatsapp").value = config.whatsapp || "";
+    document.getElementById("cfgPhone").value = config.telefonoVisible || "";
+    document.getElementById("cfgAddress").value = config.direccion || "";
+    document.getElementById("cfgMapsUrl").value = config.googleMapsUrl || "";
+    document.getElementById("cfgShippingCost").value = String(Number(config.servicios.costoEnvio || 0));
+
+    const b = config.pagos.datosBancarios || {};
+    document.getElementById("cfgBankHolder").value = b.titular || "";
+    document.getElementById("cfgBankName").value = b.banco || "";
+    document.getElementById("cfgBankClabe").value = b.clabe || "";
+    document.getElementById("cfgBankExtra").value = b.extra || "";
+    document.getElementById("cfgCardInfo").value = config.pagos.infoTarjeta || "";
+
+    document.getElementById("cfgSrvDomicilio").checked = Boolean(config.servicios.domicilio);
+    document.getElementById("cfgSrvLocal").checked = Boolean(config.servicios.comerEnLocal);
+    document.getElementById("cfgSrvRecoger").checked = Boolean(config.servicios.recoger);
+    document.getElementById("cfgPayEfectivo").checked = Boolean(config.pagos.efectivo);
+    document.getElementById("cfgPayTransfer").checked = Boolean(config.pagos.transferencia);
+    document.getElementById("cfgPayTarjeta").checked = Boolean(config.pagos.tarjeta);
+
+    document.getElementById("cfgOpenMode").value = config.modoApertura || "auto";
+    document.getElementById("cfgBlockClosed").checked = Boolean(config.bloquearSiCerrado);
+
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    document.getElementById("admWeeklySchedule").innerHTML = days.map(d => {
+        const rule = config.horarioSemanal[d] || DEFAULT_WEEKLY[d];
+        return `
+            <div class="toggle-row" style="flex-wrap:wrap;">
+                <label style="font-weight:800;"><input type="checkbox" id="sch-en-${d}" ${rule.enabled ? "checked" : ""}> ${escHtml(rule.label)}</label>
+                <div style="display:flex; align-items:center; gap:6px; font-size:0.82rem;">
+                    <span>Abre:</span><input type="time" id="sch-op-${d}" class="field-input" style="width:auto; padding:5px;" value="${escHtml(rule.open)}">
+                    <span>Cierra:</span><input type="time" id="sch-cl-${d}" class="field-input" style="width:auto; padding:5px;" value="${escHtml(rule.close)}">
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("uiColRed").value = config.apariencia.primaryColor || "#FF4525";
+    document.getElementById("uiColYellow").value = config.apariencia.secondaryColor || "#FFD900";
+    document.getElementById("uiColBlue").value = config.apariencia.blueColor || "#2892FF";
+    document.getElementById("uiWelcomeMsg").value = config.apariencia.welcomeText || "";
+    document.getElementById("uiLogoUrl").value = config.apariencia.logoUrl || "";
+    document.getElementById("uiMaskUrl").value = config.apariencia.maskUrl || "";
+}
+
+window.saveRestaurantSettings = async function () {
+    config.restaurante = document.getElementById("cfgRestName").value.trim() || "EL SANTO TACO";
+    config.eslogan = document.getElementById("cfgSlogan").value.trim() || "HECHOS CON AMOR";
+    config.subtitulo = document.getElementById("cfgSubtitle").value.trim() || "TACOS Y TORTAS";
+    config.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "529845093965";
+    config.telefonoVisible = document.getElementById("cfgPhone").value.trim() || "984 509 3965";
+    config.direccion = document.getElementById("cfgAddress").value.trim();
+    config.googleMapsUrl = document.getElementById("cfgMapsUrl").value.trim();
+    config.servicios.costoEnvio = Math.max(0, Number(document.getElementById("cfgShippingCost").value || 0));
+    config.servicios.domicilio = document.getElementById("cfgSrvDomicilio").checked;
+    config.servicios.comerEnLocal = document.getElementById("cfgSrvLocal").checked;
+    config.servicios.recoger = document.getElementById("cfgSrvRecoger").checked;
+
+    config.pagos.efectivo = document.getElementById("cfgPayEfectivo").checked;
+    config.pagos.transferencia = document.getElementById("cfgPayTransfer").checked;
+    config.pagos.tarjeta = document.getElementById("cfgPayTarjeta").checked;
+    config.pagos.infoTarjeta = document.getElementById("cfgCardInfo").value.trim();
+    config.pagos.datosBancarios = {
+        titular: document.getElementById("cfgBankHolder").value.trim(),
+        banco: document.getElementById("cfgBankName").value.trim(),
+        clabe: document.getElementById("cfgBankClabe").value.trim(),
+        extra: document.getElementById("cfgBankExtra").value.trim()
+    };
+
+    await persistSiteConfig();
+    toast("✅ Configuración guardada");
+};
+
+window.saveScheduleSettings = async function () {
+    config.modoApertura = document.getElementById("cfgOpenMode").value;
+    config.bloquearSiCerrado = document.getElementById("cfgBlockClosed").checked;
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(d => {
+        config.horarioSemanal[d] = {
+            label: DEFAULT_WEEKLY[d].label,
+            enabled: document.getElementById(`sch-en-${d}`).checked,
+            open: document.getElementById(`sch-op-${d}`).value || DEFAULT_WEEKLY[d].open,
+            close: document.getElementById(`sch-cl-${d}`).value || DEFAULT_WEEKLY[d].close
+        };
+    });
+    await persistSiteConfig();
+    toast("✅ Horarios actualizados");
+};
+
+window.saveAppearanceSettings = async function () {
+    config.apariencia = {
+        primaryColor: document.getElementById("uiColRed").value,
+        secondaryColor: document.getElementById("uiColYellow").value,
+        blueColor: document.getElementById("uiColBlue").value,
+        welcomeText: document.getElementById("uiWelcomeMsg").value.trim(),
+        logoUrl: document.getElementById("uiLogoUrl").value.trim() || IMAGENES_SITIO.logo,
+        maskUrl: document.getElementById("uiMaskUrl").value.trim() || IMAGENES_SITIO.mascaraPortada
+    };
+    await persistSiteConfig();
+    toast("✅ Apariencia actualizada");
+};
+
+async function persistSiteConfig() {
+    writeLocalStorage("est2_config", config);
+    renderPublicHeaderAndInfo();
+    if (firebaseReady && db) await setDoc(doc(db, "configuracion", "general"), config).catch(err => console.error(err));
+}
+
+window.closeModal = function (id) {
+    document.getElementById(id)?.classList.remove("open");
+};
+
+window.closeModalOnBackdrop = function (e, id) {
+    if (e.target.id === id) closeModal(id);
+};
+
+// Sincronización en tiempo real con Cloud Firestore
+if (firebaseReady) {
+    onAuthStateChanged(auth, async (user) => {
+        currentAuthUser = user;
+        if (user && adminPanelUnlocked) {
+            onSnapshot(query(collection(db, "pedidos"), orderBy("timestamp", "desc")), (snap) => {
+                orders = snap.docs.map(d => d.data());
+                writeLocalStorage("est2_orders", orders);
+                renderAdmDashboard();
+                renderAdmOrders();
+                renderAdmHistory();
+            }, (err) => console.warn("Lectura pedidos:", err.message));
+        } else if (!user) {
+            hideAdminPanel();
+        }
+    });
+
+    onSnapshot(doc(db, "configuracion", "general"), async (snap) => {
+        if (snap.exists()) {
+            config = {
+                ...structuredClone(DEFAULT_CONFIG),
+                ...snap.data(),
+                horarioSemanal: { ...structuredClone(DEFAULT_WEEKLY), ...(snap.data().horarioSemanal || {}) },
+                servicios: { ...DEFAULT_CONFIG.servicios, ...(snap.data().servicios || {}) },
+                pagos: {
+                    ...DEFAULT_CONFIG.pagos,
+                    ...(snap.data().pagos || {}),
+                    datosBancarios: { ...DEFAULT_CONFIG.pagos.datosBancarios, ...((snap.data().pagos || {}).datosBancarios || {}) }
+                },
+                apariencia: { ...DEFAULT_CONFIG.apariencia, ...(snap.data().apariencia || {}) }
+            };
+            writeLocalStorage("est2_config", config);
+            renderPublicHeaderAndInfo();
+        } else if (currentAuthUser) {
+            await setDoc(doc(db, "configuracion", "general"), config).catch(() => {});
+        }
+    });
+
+    onSnapshot(collection(db, "categorias"), async (snap) => {
+        if (!snap.empty) {
+            categories = snap.docs.map(d => d.data());
+            writeLocalStorage("est2_categories", categories);
+            renderNavigationTabs();
+            renderCatalogSection();
+        } else if (currentAuthUser) {
+            for (const c of DEFAULT_CATEGORIES) await setDoc(doc(db, "categorias", c.id), c).catch(() => {});
+        }
+    });
+
+    onSnapshot(collection(db, "productos"), async (snap) => {
+        if (!snap.empty) {
+            products = snap.docs.map(d => d.data());
+            writeLocalStorage("est4_products", products);
+            renderCatalogSection();
+        } else if (currentAuthUser) {
+            for (const p of INITIAL_PRODUCTS) await setDoc(doc(db, "productos", p.id), p).catch(() => {});
+        }
+    });
+
+    onSnapshot(collection(db, "promociones"), (snap) => {
+        promotions = snap.docs.map(d => d.data());
+        writeLocalStorage("est2_promotions", promotions);
+        renderPublicPromos();
+    });
+}
+
+setInterval(() => renderPublicHeaderAndInfo(), 60000);
+renderPublicHeaderAndInfo();
+navigateView("inicio");
+refreshCartBadges();
+</script>
+</body>
+</html>
